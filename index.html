@@ -1,896 +1,276 @@
 <!DOCTYPE html>
 <html lang="id" data-theme="light">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
-  <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0c111c" media="(prefers-color-scheme: dark)">
-  <title>SILIW — Search Without Limits</title>
-  <meta name="description" content="SILIW adalah mesin pencari independen yang sedang dibangun. Search Without Limits.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a7f6d'/%3E%3Ccircle cx='15' cy='15' r='7' fill='none' stroke='white' stroke-width='3'/%3E%3Cpath d='M20.5 20.5L26 26' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
-
-  <!-- ========== TEMPEL KODE ADSENSE DARI GOOGLE DI BAWAH INI (nanti, setelah Google memberi kodenya) ========== -->
-
-  <!-- ========== SAMPAI SINI ========== -->
-
-  <style>
-    /* ================= SILIW — gaya ================= */
-    :root {
-      --font: ui-rounded, "SF Pro Rounded", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
-      --bg: #f6f5f1;
-      --surface: #ffffff;
-      --surface-2: #eceae3;
-      --ink: #14171f;
-      --muted: #5a6170;
-      --line: #dedbd2;
-      --accent: #0a7f6d;
-      --accent-ink: #ffffff;
-      --accent-2: #ff6b4a;
-      --warn: #b4321a;
-      --glow: rgba(10, 127, 109, 0.22);
-      --orb-a: rgba(10, 127, 109, 0.22);
-      --orb-b: rgba(255, 107, 74, 0.18);
-      --shadow: 0 10px 30px rgba(20, 23, 31, 0.08);
-      color-scheme: light;
-    }
-    :root[data-theme="dark"] {
-      --bg: #0c111c;
-      --surface: #151c2b;
-      --surface-2: #1d2639;
-      --ink: #eef1f7;
-      --muted: #a0aabe;
-      --line: #27324b;
-      --accent: #2dd4b4;
-      --accent-ink: #04201b;
-      --accent-2: #ff8566;
-      --warn: #ff9a80;
-      --glow: rgba(45, 212, 180, 0.22);
-      --orb-a: rgba(45, 212, 180, 0.16);
-      --orb-b: rgba(255, 133, 102, 0.12);
-      --shadow: 0 12px 34px rgba(0, 0, 0, 0.45);
-      color-scheme: dark;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-
-    html {
-      background: var(--bg);
-      -webkit-text-size-adjust: 100%;
-      text-size-adjust: 100%;
-      transition: background-color 0.25s ease;
-    }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      min-height: 100dvh;
-      display: flex;
-      flex-direction: column;
-      color: var(--ink);
-      font-family: var(--font);
-      font-size: 1rem;
-      line-height: 1.6;
-      overflow-x: hidden;
-      transition: color 0.25s ease;
-    }
-    [hidden] { display: none !important; }
-    a { color: inherit; }
-    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-
-    .sr-only {
-      position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
-      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
-    }
-
-    /* ---------- Latar ---------- */
-    .bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-    .orb { position: absolute; border-radius: 50%; will-change: transform; }
-    .orb-a {
-      width: min(70vw, 520px); height: min(70vw, 520px);
-      top: -18%; left: -12%;
-      background: radial-gradient(circle, var(--orb-a), transparent 68%);
-      animation: drift-a 22s ease-in-out infinite alternate;
-    }
-    .orb-b {
-      width: min(80vw, 600px); height: min(80vw, 600px);
-      bottom: -25%; right: -18%;
-      background: radial-gradient(circle, var(--orb-b), transparent 68%);
-      animation: drift-b 26s ease-in-out infinite alternate;
-    }
-    @keyframes drift-a { to { transform: translate3d(8vw, 6vh, 0) scale(1.08); } }
-    @keyframes drift-b { to { transform: translate3d(-7vw, -5vh, 0) scale(1.1); } }
-
-    /* ---------- Ikon & logo ---------- */
-    .i {
-      width: 22px; height: 22px; fill: none; stroke: currentColor;
-      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
-    }
-    .mark { display: block; flex: none; color: var(--accent); }
-    .mark .ring { fill: none; stroke: currentColor; stroke-width: 3.4; }
-    .mark .handle { fill: none; stroke: currentColor; stroke-width: 3.4; stroke-linecap: round; }
-    .mark .dot { fill: var(--accent-2); }
-
-    /* ---------- Topbar ---------- */
-    .topbar {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      width: 100%; max-width: 1100px; margin: 0 auto;
-      padding: calc(12px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) 12px calc(16px + env(safe-area-inset-left));
-    }
-    .brand-mini {
-      display: none; align-items: center; gap: 8px; text-decoration: none;
-      font-weight: 800; letter-spacing: 0.12em; font-size: 1.05rem; color: var(--ink);
-    }
-    .brand-mini .mark { width: 26px; height: 26px; }
-    .is-searching .brand-mini, .is-doc .brand-mini { display: inline-flex; }
-
-    .topbar-actions { display: flex; align-items: center; gap: 10px; margin-left: auto; }
-    .badge {
-      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em;
-      padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line);
-      background: var(--surface); color: var(--muted); white-space: nowrap;
-    }
-    .icon-btn {
-      width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line);
-      background: var(--surface); color: var(--ink); display: grid; place-items: center;
-      cursor: pointer; transition: background-color 0.2s ease, transform 0.15s ease;
-    }
-    .icon-btn:hover { background: var(--surface-2); }
-    .icon-btn:active { transform: scale(0.94); }
-    :root[data-theme="dark"] .icon-moon { display: none; }
-    :root:not([data-theme="dark"]) .icon-sun { display: none; }
-
-    /* ---------- Hero (beranda) ---------- */
-    .hero {
-      flex: 1; width: 100%; max-width: 760px; margin: 0 auto;
-      padding: 8px 16px 72px;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      text-align: center;
-    }
-    .is-searching .hero { justify-content: flex-start; padding-top: 4px; }
-
-    .hero > * { animation: rise 0.5s ease both; }
-    .hero > :nth-child(2) { animation-delay: 0.05s; }
-    .hero > :nth-child(3) { animation-delay: 0.1s; }
-    .hero > :nth-child(5) { animation-delay: 0.15s; }
-    @keyframes rise {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: none; }
-    }
-
-    .logo {
-      margin: 0; display: inline-flex; align-items: center; gap: 0.2em;
-      font-size: clamp(3rem, 15vw, 5.25rem); font-weight: 800;
-      letter-spacing: 0.1em; line-height: 1; transition: font-size 0.3s ease;
-    }
-    .logo-mark { width: 0.8em; height: 0.8em; }
-    .logo-word {
-      padding-right: 0.1em; color: var(--ink);
-      background: linear-gradient(115deg, var(--ink) 25%, var(--accent) 100%);
-      -webkit-background-clip: text; background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .is-searching .logo { font-size: clamp(1.9rem, 8vw, 2.4rem); margin-bottom: 1rem; }
-
-    .tagline {
-      margin: 0.7rem 0 1.9rem; color: var(--muted); letter-spacing: 0.32em;
-      text-transform: uppercase; font-size: 0.8rem; font-weight: 600;
-    }
-    .is-searching .tagline { display: none; }
-
-    /* ---------- Kolom pencarian ---------- */
-    .search {
-      width: 100%; display: flex; align-items: center; gap: 8px;
-      padding: 6px 6px 6px 18px; background: var(--surface);
-      border: 1.5px solid var(--line); border-radius: 999px; box-shadow: var(--shadow);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.25s ease;
-    }
-    .search:focus-within {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 4px var(--glow), var(--shadow);
-    }
-    .search-icon { flex: none; color: var(--muted); }
-    .search input[type="search"] {
-      flex: 1; min-width: 0; border: 0; outline: 0; background: transparent;
-      color: var(--ink); font: inherit; font-size: 1.0625rem; padding: 14px 4px;
-      -webkit-appearance: none; appearance: none;
-    }
-    .search input::placeholder { color: var(--muted); opacity: 0.85; }
-    .search input::-webkit-search-cancel-button,
-    .search input::-webkit-search-decoration { -webkit-appearance: none; appearance: none; }
-
-    .clear {
-      flex: none; width: 36px; height: 36px; border: 0; border-radius: 50%;
-      background: transparent; color: var(--muted); display: grid; place-items: center; cursor: pointer;
-    }
-    .clear:hover { background: var(--surface-2); color: var(--ink); }
-    .clear .i { width: 18px; height: 18px; }
-
-    .btn-search {
-      flex: none; border: 0; border-radius: 999px; background: var(--accent);
-      color: var(--accent-ink); font: inherit; font-weight: 700; padding: 0 24px;
-      min-height: 48px; cursor: pointer; transition: transform 0.15s ease, filter 0.2s ease;
-    }
-    .btn-search:hover { filter: brightness(1.08); }
-    .btn-search:active { transform: scale(0.97); }
-
-    .hint { margin: 0.8rem 0 0; color: var(--warn); font-weight: 600; font-size: 0.95rem; }
-
-    /* ---------- Navigasi kategori ---------- */
-    .tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 20px; }
-    .tab {
-      min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px;
-      background: transparent; color: var(--muted); font: inherit; font-weight: 600;
-      cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease;
-    }
-    .tab:hover { background: var(--surface-2); color: var(--ink); }
-    .tab[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
-
-    /* ---------- Panel status ---------- */
-    .panel {
-      width: 100%; margin-top: 26px; padding: 22px; text-align: left;
-      background: var(--surface); border: 1px solid var(--line);
-      border-radius: 20px; box-shadow: var(--shadow);
-    }
-    .panel:focus { outline: none; }
-    .panel h2 { margin: 0.2rem 0 0.8rem; font-size: 1.3rem; line-height: 1.3; }
-    .panel p { margin: 0.6rem 0; }
-    .panel-kicker {
-      margin: 0 !important; color: var(--accent); font-size: 0.8rem; font-weight: 800;
-      letter-spacing: 0.08em; text-transform: uppercase;
-    }
-    .echo { overflow-wrap: anywhere; }
-    .note { color: var(--muted); }
-
-    .roadmap { list-style: none; margin: 1.2rem 0 0; padding: 0; display: grid; gap: 10px; }
-    .roadmap li {
-      display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
-      padding: 12px 14px; border-radius: 14px; background: var(--surface-2); font-size: 0.95rem;
-    }
-    .tag {
-      flex: none; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line);
-      color: var(--muted); font-size: 0.7rem; font-weight: 800; letter-spacing: 0.05em;
-      text-transform: uppercase; white-space: nowrap;
-    }
-    .tag-next { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-
-    /* ---------- Kotak iklan (hanya tampil bila ada hasil nyata + AdSense terisi) ---------- */
-    .ad-wrap { width: 100%; margin-top: 22px; text-align: left; }
-    .ad-label {
-      margin: 0 0 6px; color: var(--muted); font-size: 0.72rem; font-weight: 800;
-      letter-spacing: 0.08em; text-transform: uppercase;
-    }
-    ins.adsbygoogle[data-ad-status="unfilled"] { display: none !important; }
-
-    /* ---------- Chip prinsip ---------- */
-    .chips { list-style: none; margin: 2rem 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-    .chips li {
-      padding: 7px 14px; border-radius: 999px; background: var(--surface);
-      border: 1px solid var(--line); color: var(--muted); font-size: 0.88rem; font-weight: 600;
-    }
-    .is-searching .chips { display: none; }
-
-    /* ---------- Footer ---------- */
-    .footer {
-      width: 100%; padding: 20px 16px calc(20px + env(safe-area-inset-bottom));
-      border-top: 1px solid var(--line); text-align: center; color: var(--muted); font-size: 0.9rem;
-    }
-    .footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; margin-bottom: 8px; }
-    .footer a { color: var(--muted); text-decoration: none; padding: 6px 2px; }
-    .footer a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
-    .footer p { margin: 0; }
-
-    /* ---------- Halaman dokumen (Tentang, Privasi, Kontak) ---------- */
-    .doc { flex: 1; width: 100%; max-width: 720px; margin: 0 auto; padding: 16px 20px 72px; }
-    .prose h1 { font-size: clamp(1.8rem, 7vw, 2.5rem); line-height: 1.15; margin: 0.4em 0 0.3em; letter-spacing: -0.01em; }
-    .prose h1:focus { outline: none; }
-    .prose h2 { font-size: 1.2rem; margin: 2em 0 0.5em; }
-    .prose .lead { font-size: 1.1rem; color: var(--muted); }
-    .prose ul { padding-left: 1.25rem; }
-    .prose li { margin: 0.35em 0; }
-    .prose a { color: var(--accent); text-underline-offset: 3px; }
-    .prose code { padding: 2px 6px; border-radius: 6px; background: var(--surface-2); font-size: 0.92em; }
-    .updated { color: var(--muted); font-size: 0.9rem; }
-    .notice {
-      padding: 14px 16px; border-radius: 14px; background: var(--surface);
-      border: 1px solid var(--line); border-left: 4px solid var(--accent-2);
-    }
-    .notice p { margin: 0; }
-    .channels { list-style: none; padding: 0 !important; display: grid; gap: 10px; }
-    .channels li {
-      margin: 0; padding: 14px 16px; background: var(--surface);
-      border: 1px solid var(--line); border-radius: 14px; overflow-wrap: anywhere;
-    }
-
-    @media (min-width: 640px) { .hero { padding-bottom: 96px; } }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation: none !important; transition: none !important; }
-    }
-  </style>
-
-  <script>
-    /* ================= SILIW — skrip (Tahap 1) ================= */
-    (function () {
-      'use strict';
-
-      /* ===== PENGATURAN PEMILIK SITUS (boleh dikosongkan) =====
-         email, github : tampil di halaman Kontak.
-                         Contoh email : 'halo@domainanda.com'
-                         Contoh github: 'https://github.com/namaanda/siliw'
-         adsClient     : ID penayang AdSense. Contoh: 'ca-pub-1234567890123456'
-         adsSlot       : ID unit iklan (angka). Contoh: '1234567890'
-         Keduanya ada di kode unit iklan yang diberikan Google. */
-      var CONFIG = Object.freeze({
-        email: '',
-        github: '',
-        adsClient: '',
-        adsSlot: ''
-      });
-
-      /* Tahap 1 belum punya hasil pencarian nyata, jadi iklan DIMATIKAN.
-         Jangan ubah ke true sebelum Tahap 2 (hasil nyata) tersedia dan AdSense menyetujui situs Anda:
-         Google melarang iklan di halaman tanpa konten. */
-      var HAS_RESULTS = false;
-
-      var THEME_KEY = 'siliw-tema';
-      var MAX_QUERY = 200;
-      var DEFAULT_TITLE = 'SILIW — Search Without Limits';
-      var TABS = Object.freeze({ semua: 'Semua', gambar: 'Gambar', video: 'Video', berita: 'Berita' });
-      var DOCS = Object.freeze({ tentang: 'Tentang SILIW', privasi: 'Privasi', kontak: 'Kontak' });
-      var root = document.documentElement;
-
-      /* ---------- Utilitas ---------- */
-      function has(obj, key) {
-        return Object.prototype.hasOwnProperty.call(obj, key);
-      }
-
-      // Membersihkan input pencarian: buang karakter kontrol/tak terlihat, rapikan spasi, batasi panjang.
-      function cleanQuery(raw) {
-        if (typeof raw !== 'string') return '';
-        var s = raw
-          .replace(/[\u0000-\u001F\u007F-\u009F\u200B-\u200F\u2028-\u202E\u2066-\u2069\uFEFF]/g, ' ')
-          .replace(/\s+/g, ' ')
-          .trim();
-        return Array.from(s).slice(0, MAX_QUERY).join('').trim();
-      }
-
-      function readHash() {
-        var h = '';
-        try {
-          h = decodeURIComponent((window.location.hash || '').replace(/^#/, '')).toLowerCase();
-        } catch (e) {
-          h = '';
-        }
-        return has(DOCS, h) ? h : '';
-      }
-
-      function readUrlState() {
-        var q = '';
-        var t = 'semua';
-        try {
-          var p = new URLSearchParams(window.location.search);
-          q = cleanQuery(p.get('q') || '');
-          var tt = (p.get('t') || '').toLowerCase();
-          if (has(TABS, tt)) t = tt;
-        } catch (e) { /* abaikan */ }
-        return { q: q, t: t, d: readHash() };
-      }
-
-      function buildUrl(q, t) {
-        var p = new URLSearchParams();
-        if (q) p.set('q', q);
-        if (q && t !== 'semua') p.set('t', t);
-        var s = p.toString();
-        return window.location.pathname + (s ? '?' + s : '');
-      }
-
-      /* ---------- Tema (dijalankan segera agar tidak berkedip) ---------- */
-      function savedTheme() {
-        try {
-          var v = window.localStorage.getItem(THEME_KEY);
-          return v === 'dark' || v === 'light' ? v : null;
-        } catch (e) {
-          return null;
-        }
-      }
-      function systemTheme() {
-        return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      }
-      function applyTheme(t) {
-        root.setAttribute('data-theme', t);
-      }
-
-      applyTheme(savedTheme() || systemTheme());
-      if (readUrlState().q) root.classList.add('is-searching');
-
-      if (window.matchMedia) {
-        var mq = window.matchMedia('(prefers-color-scheme: dark)');
-        var onSchemeChange = function (e) {
-          if (!savedTheme()) applyTheme(e.matches ? 'dark' : 'light');
-        };
-        if (mq.addEventListener) mq.addEventListener('change', onSchemeChange);
-        else if (mq.addListener) mq.addListener(onSchemeChange);
-      }
-
-      /* ---------- Iklan AdSense (hanya aktif bila pengaturan terisi benar) ---------- */
-      function adConfigured() {
-        return /^ca-pub-\d{10,20}$/.test(CONFIG.adsClient) && /^\d{6,20}$/.test(CONFIG.adsSlot);
-      }
-
-      function mountAd(box) {
-        if (!box || box.getAttribute('data-mounted') === '1') return;
-        box.setAttribute('data-mounted', '1');
-
-        // Jangan muat skrip dua kali bila Anda sudah menempelnya di <head>.
-        if (!document.querySelector('script[src*="adsbygoogle.js"]')) {
-          var s = document.createElement('script');
-          s.async = true;
-          s.crossOrigin = 'anonymous';
-          s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent(CONFIG.adsClient);
-          document.head.appendChild(s);
-        }
-
-        var ins = document.createElement('ins');
-        ins.className = 'adsbygoogle';
-        ins.style.display = 'block';
-        ins.setAttribute('data-ad-client', CONFIG.adsClient);
-        ins.setAttribute('data-ad-slot', CONFIG.adsSlot);
-        ins.setAttribute('data-ad-format', 'auto');
-        ins.setAttribute('data-full-width-responsive', 'true');
-        box.appendChild(ins);
-
-        try {
-          (window.adsbygoogle = window.adsbygoogle || []).push({});
-        } catch (e) { /* abaikan */ }
-      }
-
-      /* ---------- Komponen ---------- */
-      function initThemeToggle() {
-        var btn = document.getElementById('themeToggle');
-        if (!btn) return;
-
-        function sync() {
-          var dark = root.getAttribute('data-theme') === 'dark';
-          btn.setAttribute('aria-label', dark ? 'Ganti ke mode terang' : 'Ganti ke mode gelap');
-        }
-        sync();
-
-        btn.addEventListener('click', function () {
-          var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-          applyTheme(next);
-          try { window.localStorage.setItem(THEME_KEY, next); } catch (e) { /* abaikan */ }
-        });
-
-        if (window.MutationObserver) {
-          new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
-        }
-      }
-
-      function initYear() {
-        var year = String(new Date().getFullYear());
-        document.querySelectorAll('[data-year]').forEach(function (el) {
-          el.textContent = year;
-        });
-      }
-
-      function initApp() {
-        var form = document.getElementById('searchForm');
-        if (!form) return;
-
-        var input = document.getElementById('q');
-        var tabInput = document.getElementById('tabInput');
-        var clearBtn = document.getElementById('clearBtn');
-        var hint = document.getElementById('hint');
-        var panel = document.getElementById('status');
-        var echo = document.getElementById('queryEcho');
-        var catLabel = document.getElementById('categoryLabel');
-        var catNote = document.getElementById('categoryNote');
-        var homeView = document.getElementById('view-home');
-        var adWrap = document.getElementById('adWrap');
-        var adBox = document.getElementById('adBox');
-        var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
-        var docViews = {};
-        Object.keys(DOCS).forEach(function (k) {
-          docViews[k] = document.getElementById('view-' + k);
-        });
-
-        var state = { q: '', t: 'semua', d: '' };
-
-        function showHint(msg) { hint.textContent = msg; hint.hidden = false; }
-        function hideHint() { hint.hidden = true; hint.textContent = ''; }
-        function syncClear() { clearBtn.hidden = input.value.length === 0; }
-
-        // Semua teks pengguna dimasukkan lewat textContent (bukan innerHTML) -> aman dari XSS.
-        function render() {
-          var inDoc = state.d !== '';
-          root.classList.toggle('is-doc', inDoc);
-          homeView.hidden = inDoc;
-          Object.keys(DOCS).forEach(function (k) {
-            if (docViews[k]) docViews[k].hidden = (k !== state.d);
-          });
-
-          tabs.forEach(function (btn) {
-            btn.setAttribute('aria-pressed', btn.getAttribute('data-tab') === state.t ? 'true' : 'false');
-          });
-          tabInput.value = state.t;
-
-          if (state.q) {
-            root.classList.add('is-searching');
-            echo.textContent = state.q;
-            catLabel.textContent = TABS[state.t];
-            if (state.t === 'semua') {
-              catNote.textContent = '';
-              catNote.hidden = true;
-            } else {
-              catNote.textContent = 'Pencarian ' + TABS[state.t].toLowerCase() + ' dijadwalkan pada Tahap 4, setelah indeks teks tersedia.';
-              catNote.hidden = false;
-            }
-            panel.hidden = false;
-          } else {
-            root.classList.remove('is-searching');
-            panel.hidden = true;
-          }
-
-          // Iklan: hanya bila ada hasil nyata DAN pengaturan AdSense terisi benar.
-          var showAd = HAS_RESULTS && state.q !== '' && adConfigured();
-          if (adWrap) {
-            adWrap.hidden = !showAd;
-            if (showAd) mountAd(adBox);
-          }
-
-          if (inDoc) document.title = DOCS[state.d] + ' — SILIW';
-          else document.title = state.q ? state.q + ' — SILIW' : DEFAULT_TITLE;
-        }
-
-        function commit(push) {
-          if (push) {
-            try {
-              window.history.pushState({ q: state.q, t: state.t }, '', buildUrl(state.q, state.t));
-            } catch (e) { /* mis. dibuka lewat file:// — abaikan */ }
-          }
-          render();
-        }
-
-        function runSearch() {
-          var q = cleanQuery(input.value);
-          input.value = q;
-          syncClear();
-          if (!q) {
-            showHint('Ketik kata kunci terlebih dahulu.');
-            input.focus();
-            return;
-          }
-          hideHint();
-          state.q = q;
-          state.d = '';
-          commit(true);
-          panel.focus();
-        }
-
-        function syncFromUrl() {
-          var s = readUrlState();
-          state.q = s.q;
-          state.t = s.t;
-          state.d = s.d;
-          input.value = s.q;
-          syncClear();
-          hideHint();
-          render();
-        }
-
-        function onNavigate() {
-          syncFromUrl();
-          window.scrollTo(0, 0);
-          if (state.d && docViews[state.d]) {
-            var h = docViews[state.d].querySelector('h1');
-            if (h) {
-              h.setAttribute('tabindex', '-1');
-              try { h.focus({ preventScroll: true }); } catch (e) { h.focus(); }
-            }
-          }
-        }
-
-        function goHome(e) {
-          e.preventDefault();
-          if (!state.q && !state.d) {
-            window.scrollTo(0, 0);
-            return;
-          }
-          state.q = '';
-          state.t = 'semua';
-          state.d = '';
-          input.value = '';
-          syncClear();
-          hideHint();
-          try {
-            window.history.pushState({}, '', window.location.pathname);
-          } catch (err) { /* abaikan */ }
-          render();
-          window.scrollTo(0, 0);
-        }
-
-        form.addEventListener('submit', function (e) {
-          e.preventDefault();
-          runSearch();
-        });
-
-        tabs.forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            var t = btn.getAttribute('data-tab');
-            if (!has(TABS, t)) return;
-            var q = cleanQuery(input.value);
-            if (t === state.t && q === state.q) return;
-            state.t = t;
-            if (q) {
-              input.value = q;
-              state.q = q;
-              state.d = '';
-              hideHint();
-              commit(true);
-            } else {
-              render();
-            }
-          });
-        });
-
-        input.addEventListener('input', function () {
-          syncClear();
-          if (!hint.hidden) hideHint();
-        });
-
-        clearBtn.addEventListener('click', function () {
-          input.value = '';
-          syncClear();
-          input.focus();
-        });
-
-        document.querySelectorAll('[data-home]').forEach(function (a) {
-          a.addEventListener('click', goHome);
-        });
-
-        window.addEventListener('popstate', onNavigate);
-        window.addEventListener('hashchange', onNavigate);
-
-        // Pintasan: tekan "/" untuk fokus ke kolom pencarian.
-        document.addEventListener('keydown', function (e) {
-          if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
-          if (state.d) return;
-          var el = e.target;
-          var tag = el && el.tagName ? el.tagName : '';
-          if (tag === 'INPUT' || tag === 'TEXTAREA' || (el && el.isContentEditable)) return;
-          e.preventDefault();
-          input.focus();
-        });
-
-        // Keadaan awal dari URL (mis. ?q=kata atau #privasi).
-        syncFromUrl();
-      }
-
-      function initContact() {
-        var list = document.getElementById('contactChannels');
-        var empty = document.getElementById('contactEmpty');
-        if (!list || !empty) return;
-
-        var items = [];
-
-        if (/^[^\s@<>"'()\\,;:]+@[^\s@<>"'()\\,;:]+\.[A-Za-z]{2,}$/.test(CONFIG.email)) {
-          items.push({ label: 'Email', text: CONFIG.email, href: 'mailto:' + CONFIG.email, external: false });
-        }
-        if (/^https:\/\/github\.com\/[A-Za-z0-9._-]+(\/[A-Za-z0-9._-]+)?\/?$/.test(CONFIG.github)) {
-          items.push({ label: 'GitHub', text: CONFIG.github.replace('https://', ''), href: CONFIG.github, external: true });
-        }
-
-        if (!items.length) {
-          empty.hidden = false;
-          return;
-        }
-
-        items.forEach(function (it) {
-          var li = document.createElement('li');
-          var strong = document.createElement('strong');
-          strong.textContent = it.label + ': ';
-          var a = document.createElement('a');
-          a.href = it.href;
-          a.textContent = it.text;
-          if (it.external) {
-            a.target = '_blank';
-            a.rel = 'noopener noreferrer';
-          }
-          li.appendChild(strong);
-          li.appendChild(a);
-          list.appendChild(li);
-        });
-        list.hidden = false;
-      }
-
-      function ready(fn) {
-        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn);
-        else fn();
-      }
-
-      ready(function () {
-        initThemeToggle();
-        initYear();
-        initApp();
-        initContact();
-      });
-    })();
-  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c111c" media="(prefers-color-scheme: dark)">
+<title>SILIW — Search Without Limits</title>
+<meta name="description" content="SILIW adalah mesin pencari independen yang sedang dibangun. Search Without Limits.">
+<link rel="icon" type="image/png" href="Anak%20Harimau%20Berdasi%20Tersenyum.png">
+<style>
+:root{--font:Arial,"Helvetica Neue",Roboto,"Segoe UI",system-ui,sans-serif;--bg:#f6f5f1;--sf:#fff;--sf2:#eceae3;--ink:#14171f;--mu:#5a6170;--ln:#dedbd2;--ac:#0a7f6d;--aci:#fff;--ac2:#ff6b4a;--wn:#b4321a;--gl:rgba(10,127,109,.22);--o1:rgba(10,127,109,.22);--o2:rgba(255,107,74,.18);--sh:0 10px 30px rgba(20,23,31,.08);color-scheme:light}
+:root[data-theme="dark"]{--bg:#0c111c;--sf:#151c2b;--sf2:#1d2639;--ink:#eef1f7;--mu:#a0aabe;--ln:#27324b;--ac:#2dd4b4;--aci:#04201b;--ac2:#ff8566;--wn:#ff9a80;--gl:rgba(45,212,180,.22);--o1:rgba(45,212,180,.16);--o2:rgba(255,133,102,.12);--sh:0 12px 34px rgba(0,0,0,.45);color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;color:var(--ink);font-family:var(--font);line-height:1.6;overflow-x:hidden}
+[hidden]{display:none!important}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.orb{position:absolute;border-radius:50%}
+.orb-a{width:min(70vw,520px);height:min(70vw,520px);top:-18%;left:-12%;background:radial-gradient(circle,var(--o1),transparent 68%);animation:da 22s ease-in-out infinite alternate}
+.orb-b{width:min(80vw,600px);height:min(80vw,600px);bottom:-25%;right:-18%;background:radial-gradient(circle,var(--o2),transparent 68%);animation:db 26s ease-in-out infinite alternate}
+@keyframes da{to{transform:translate3d(8vw,6vh,0) scale(1.08)}}
+@keyframes db{to{transform:translate3d(-7vw,-5vh,0) scale(1.1)}}
+.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;max-width:1100px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) 12px calc(16px + env(safe-area-inset-left))}
+.brand-mini{display:none;text-decoration:none;font-weight:700;letter-spacing:.06em;font-size:1.2rem}
+.is-searching .brand-mini,.is-doc .brand-mini{display:inline-block}
+.topbar-actions{display:flex;align-items:center;gap:10px;margin-left:auto}
+.badge{font-size:.75rem;font-weight:700;letter-spacing:.04em;padding:5px 10px;border-radius:999px;border:1px solid var(--ln);background:var(--sf);color:var(--mu);white-space:nowrap}
+.icon-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--ln);background:var(--sf);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.icon-btn:hover{background:var(--sf2)}
+:root[data-theme="dark"] .icon-moon{display:none}
+:root:not([data-theme="dark"]) .icon-sun{display:none}
+.hero{flex:1;width:100%;max-width:760px;margin:0 auto;padding:8px 16px 72px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.is-searching .hero{justify-content:flex-start;padding-top:4px}
+.hero>*{animation:rise .5s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.logo{margin:0;font-size:clamp(3rem,15vw,5rem);font-weight:700;letter-spacing:.06em;line-height:1}
+.is-searching .logo{font-size:clamp(1.9rem,8vw,2.4rem);margin-bottom:1rem}
+.tagline{margin:.7rem 0 1.9rem;color:var(--mu);letter-spacing:.32em;text-transform:uppercase;font-size:.8rem;font-weight:600}
+.is-searching .tagline{display:none}
+.search{width:100%;display:flex;align-items:center;gap:8px;padding:6px 6px 6px 62px;background-color:var(--sf);background-image:url("Anak Harimau Berdasi Tersenyum.png");background-repeat:no-repeat;background-position:10px center;background-size:46px 46px;border:1.5px solid var(--ln);border-radius:999px;box-shadow:var(--sh)}
+.search:focus-within{border-color:var(--ac);box-shadow:0 0 0 4px var(--gl),var(--sh)}
+.search input[type="search"]{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-size:1.0625rem;padding:14px 4px;-webkit-appearance:none;appearance:none}
+.search input::placeholder{color:var(--mu);opacity:.85}
+.search input::-webkit-search-cancel-button,.search input::-webkit-search-decoration{-webkit-appearance:none;appearance:none}
+.clear{flex:none;width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:var(--mu);display:grid;place-items:center;cursor:pointer}
+.clear:hover{background:var(--sf2);color:var(--ink)}
+.clear .i{width:18px;height:18px}
+.btn-search{flex:none;border:0;border-radius:999px;background:var(--ac);color:var(--aci);font:inherit;font-weight:700;padding:0 24px;min-height:48px;cursor:pointer}
+.btn-search:hover{filter:brightness(1.08)}
+.hint{margin:.8rem 0 0;color:var(--wn);font-weight:600;font-size:.95rem}
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:20px}
+.tab{min-height:44px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:var(--mu);font:inherit;font-weight:600;cursor:pointer}
+.tab:hover{background:var(--sf2);color:var(--ink)}
+.tab[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.panel{width:100%;margin-top:26px;padding:22px;text-align:left;background:var(--sf);border:1px solid var(--ln);border-radius:20px;box-shadow:var(--sh)}
+.panel:focus{outline:none}
+.panel h2{margin:.2rem 0 .8rem;font-size:1.3rem;line-height:1.3}
+.panel p{margin:.6rem 0}
+.kicker{margin:0!important;color:var(--ac);font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.echo{overflow-wrap:anywhere}
+.note{color:var(--mu)}
+.roadmap{list-style:none;margin:1.2rem 0 0;padding:0;display:grid;gap:10px}
+.roadmap li{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:14px;background:var(--sf2);font-size:.95rem}
+.tag{flex:none;padding:3px 9px;border-radius:999px;border:1px solid var(--ln);color:var(--mu);font-size:.7rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+.tag-next{background:var(--ac);border-color:var(--ac);color:var(--aci)}
+.chips{list-style:none;margin:2rem 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.chips li{padding:7px 14px;border-radius:999px;background:var(--sf);border:1px solid var(--ln);color:var(--mu);font-size:.88rem;font-weight:600}
+.is-searching .chips{display:none}
+.footer{width:100%;padding:20px 16px calc(20px + env(safe-area-inset-bottom));border-top:1px solid var(--ln);text-align:center;color:var(--mu);font-size:.9rem}
+.footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;margin-bottom:8px}
+.footer a{color:var(--mu);text-decoration:none;padding:6px 2px}
+.footer a:hover{color:var(--ac);text-decoration:underline}
+.footer p{margin:0}
+.doc{flex:1;width:100%;max-width:720px;margin:0 auto;padding:16px 20px 72px}
+.prose h1{font-size:clamp(1.8rem,7vw,2.5rem);line-height:1.15;margin:.4em 0 .3em}
+.prose h2{font-size:1.2rem;margin:2em 0 .5em}
+.prose .lead{font-size:1.1rem;color:var(--mu)}
+.prose ul{padding-left:1.25rem}
+.prose li{margin:.35em 0}
+.prose code{padding:2px 6px;border-radius:6px;background:var(--sf2);font-size:.92em}
+.updated{color:var(--mu);font-size:.9rem}
+.notice{padding:14px 16px;border-radius:14px;background:var(--sf);border:1px solid var(--ln);border-left:4px solid var(--ac2)}
+.notice p{margin:0}
+.channels{list-style:none;padding:0!important;display:grid;gap:10px}
+.channels li{margin:0;padding:14px 16px;background:var(--sf);border:1px solid var(--ln);border-radius:14px;overflow-wrap:anywhere}
+.channels a{color:var(--ac)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>
+(function(){'use strict';
+/* PENGATURAN (boleh kosong): isi untuk menampilkan kanal di halaman Kontak.
+   Contoh email: 'halo@domainanda.com'  Contoh github: 'https://github.com/namaanda/siliw' */
+var CONFIG={email:'',github:''};
+var TABS={semua:'Semua',gambar:'Gambar',video:'Video',berita:'Berita'};
+var DOCS={tentang:'Tentang SILIW',privasi:'Privasi',kontak:'Kontak'};
+var root=document.documentElement,KEY='siliw-tema',TITLE='SILIW — Search Without Limits';
+function has(o,k){return Object.prototype.hasOwnProperty.call(o,k)}
+function clean(s){if(typeof s!=='string')return'';s=s.replace(/[\u0000-\u001F\u007F-\u009F\u200B-\u200F\u2028-\u202E\u2066-\u2069\uFEFF]/g,' ').replace(/\s+/g,' ').trim();return Array.from(s).slice(0,200).join('').trim()}
+function urlState(){var q='',t='semua',d='',p,h;try{p=new URLSearchParams(location.search);q=clean(p.get('q')||'');h=(p.get('t')||'').toLowerCase();if(has(TABS,h))t=h;h=decodeURIComponent(location.hash.slice(1)).toLowerCase();if(has(DOCS,h))d=h}catch(e){}return{q:q,t:t,d:d}}
+function saved(){try{var v=localStorage.getItem(KEY);return v==='dark'||v==='light'?v:null}catch(e){return null}}
+function sys(){return window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}
+root.setAttribute('data-theme',saved()||sys());
+if(urlState().q)root.classList.add('is-searching');
+
+function init(){
+var $=function(i){return document.getElementById(i)};
+var form=$('searchForm'),input=$('q'),tabIn=$('tabInput'),clr=$('clearBtn'),hint=$('hint'),panel=$('status'),echo=$('queryEcho'),cat=$('categoryLabel'),note=$('categoryNote'),home=$('view-home'),btn=$('themeToggle');
+var tabs=[].slice.call(document.querySelectorAll('.tab')),st={q:'',t:'semua',d:''};
+
+function lbl(){btn.setAttribute('aria-label',root.getAttribute('data-theme')==='dark'?'Ganti ke mode terang':'Ganti ke mode gelap')}
+lbl();
+btn.addEventListener('click',function(){var n=root.getAttribute('data-theme')==='dark'?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem(KEY,n)}catch(e){}lbl()});
+[].forEach.call(document.querySelectorAll('[data-year]'),function(e){e.textContent=new Date().getFullYear()});
+
+/* Teks pengguna hanya dimasukkan lewat textContent (aman dari XSS). */
+function render(){
+var doc=st.d!=='';
+root.classList.toggle('is-doc',doc);
+home.hidden=doc;
+Object.keys(DOCS).forEach(function(k){$('view-'+k).hidden=(k!==st.d)});
+tabs.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-tab')===st.t?'true':'false')});
+tabIn.value=st.t;
+root.classList.toggle('is-searching',!!st.q);
+panel.hidden=!st.q;
+if(st.q){echo.textContent=st.q;cat.textContent=TABS[st.t];note.hidden=(st.t==='semua');note.textContent=st.t==='semua'?'':'Pencarian '+TABS[st.t].toLowerCase()+' dijadwalkan pada Tahap 4, setelah indeks teks tersedia.'}
+document.title=doc?DOCS[st.d]+' — SILIW':(st.q?st.q+' — SILIW':TITLE)}
+function sync(){var s=urlState();st.q=s.q;st.t=s.t;st.d=s.d;input.value=s.q;clr.hidden=!s.q;hint.hidden=true;render()}
+function nav(){sync();window.scrollTo(0,0)}
+function push(){var u=location.pathname;if(st.q)u+='?'+new URLSearchParams(st.t==='semua'?{q:st.q}:{q:st.q,t:st.t}).toString();try{history.pushState(null,'',u)}catch(e){}render()}
+
+form.addEventListener('submit',function(e){e.preventDefault();var q=clean(input.value);input.value=q;clr.hidden=!q;if(!q){hint.textContent='Ketik kata kunci terlebih dahulu.';hint.hidden=false;input.focus();return}hint.hidden=true;st.q=q;st.d='';push();panel.focus()});
+tabs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-tab'),q=clean(input.value);if(!has(TABS,t)||(t===st.t&&q===st.q))return;st.t=t;if(q){input.value=q;st.q=q;st.d='';hint.hidden=true;push()}else render()})});
+input.addEventListener('input',function(){clr.hidden=!input.value;hint.hidden=true});
+clr.addEventListener('click',function(){input.value='';clr.hidden=true;input.focus()});
+[].forEach.call(document.querySelectorAll('[data-home]'),function(a){a.addEventListener('click',function(e){e.preventDefault();if(st.q||st.d){st.q='';st.t='semua';st.d='';input.value='';clr.hidden=true;hint.hidden=true;try{history.pushState(null,'',location.pathname)}catch(x){}render()}window.scrollTo(0,0)})});
+window.addEventListener('popstate',nav);
+window.addEventListener('hashchange',nav);
+
+var list=$('contactChannels'),empty=$('contactEmpty'),n=0;
+function add(label,text,href,ext){var li=document.createElement('li'),b=document.createElement('strong'),a=document.createElement('a');b.textContent=label+': ';a.href=href;a.textContent=text;if(ext){a.target='_blank';a.rel='noopener noreferrer'}li.appendChild(b);li.appendChild(a);list.appendChild(li);n++}
+if(/^[^\s@<>"'()\\,;:]+@[^\s@<>"'()\\,;:]+\.[A-Za-z]{2,}$/.test(CONFIG.email))add('Email',CONFIG.email,'mailto:'+CONFIG.email,false);
+if(/^https:\/\/github\.com\/[A-Za-z0-9._-]+(\/[A-Za-z0-9._-]+)?\/?$/.test(CONFIG.github))add('GitHub',CONFIG.github.replace('https://',''),CONFIG.github,true);
+list.hidden=!n;empty.hidden=n>0;
+
+sync()}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
 </head>
-
 <body>
-  <div class="bg" aria-hidden="true">
-    <span class="orb orb-a"></span>
-    <span class="orb orb-b"></span>
+<div class="bg" aria-hidden="true"><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
+
+<header class="topbar">
+  <a class="brand-mini" href="./" data-home aria-label="SILIW — kembali ke beranda">SILIW</a>
+  <div class="topbar-actions">
+    <span class="badge" title="Tahap 1 — belum ada indeks pencarian">Prototipe</span>
+    <button id="themeToggle" class="icon-btn" type="button" aria-label="Ganti tema">
+      <svg class="i icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="i icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
   </div>
+</header>
 
-  <header class="topbar">
-    <a class="brand-mini" href="./" data-home aria-label="SILIW — kembali ke beranda">
-      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-        <circle class="ring" cx="14" cy="14" r="8.5"/>
-        <path class="handle" d="M20.5 20.5L27 27"/>
-        <circle class="dot" cx="14" cy="14" r="2.6"/>
-      </svg>
-      <span>SILIW</span>
-    </a>
-    <div class="topbar-actions">
-      <span class="badge" title="Tahap 1 — belum ada indeks pencarian">Prototipe</span>
-      <button id="themeToggle" class="icon-btn" type="button" aria-label="Ganti tema">
-        <svg class="i icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <circle cx="12" cy="12" r="4"/>
-          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
-        </svg>
-        <svg class="i icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
-        </svg>
-      </button>
-    </div>
-  </header>
+<main id="view-home" class="hero">
+  <h1 class="logo">SILIW</h1>
+  <p class="tagline">Search Without Limits</p>
 
-  <!-- ================= BERANDA ================= -->
-  <main id="view-home" class="hero">
-    <h1 class="logo">
-      <svg class="mark logo-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-        <circle class="ring" cx="14" cy="14" r="8.5"/>
-        <path class="handle" d="M20.5 20.5L27 27"/>
-        <circle class="dot" cx="14" cy="14" r="2.6"/>
-      </svg>
-      <span class="logo-word">SILIW</span>
-    </h1>
-    <p class="tagline">Search Without Limits</p>
+  <form id="searchForm" class="search" role="search" action="./" method="get" autocomplete="off">
+    <label class="sr-only" for="q">Kata kunci pencarian</label>
+    <input id="q" name="q" type="search" maxlength="200" placeholder="Cari apa saja…" enterkeyhint="search" autocomplete="off" autocapitalize="none" spellcheck="false">
+    <input id="tabInput" type="hidden" name="t" value="semua">
+    <button id="clearBtn" class="clear" type="button" aria-label="Hapus teks" hidden>
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <button class="btn-search" type="submit">Cari</button>
+  </form>
+  <p id="hint" class="hint" role="alert" hidden></p>
 
-    <form id="searchForm" class="search" role="search" action="./" method="get" autocomplete="off">
-      <svg class="i search-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <circle cx="11" cy="11" r="7"/>
-        <path d="M20 20l-3.5-3.5"/>
-      </svg>
-      <label class="sr-only" for="q">Kata kunci pencarian</label>
-      <input id="q" name="q" type="search" maxlength="200" placeholder="Cari apa saja…" enterkeyhint="search" autocomplete="off" autocapitalize="none" spellcheck="false">
-      <input id="tabInput" type="hidden" name="t" value="semua">
-      <button id="clearBtn" class="clear" type="button" aria-label="Hapus teks" hidden>
-        <svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <path d="M6 6l12 12M18 6L6 18"/>
-        </svg>
-      </button>
-      <button class="btn-search" type="submit">Cari</button>
-    </form>
-    <p id="hint" class="hint" role="alert" hidden></p>
+  <nav class="tabs" aria-label="Jenis pencarian">
+    <button type="button" class="tab" data-tab="semua" aria-pressed="true">Semua</button>
+    <button type="button" class="tab" data-tab="gambar" aria-pressed="false">Gambar</button>
+    <button type="button" class="tab" data-tab="video" aria-pressed="false">Video</button>
+    <button type="button" class="tab" data-tab="berita" aria-pressed="false">Berita</button>
+  </nav>
 
-    <nav class="tabs" aria-label="Jenis pencarian">
-      <button type="button" class="tab" data-tab="semua" aria-pressed="true">Semua</button>
-      <button type="button" class="tab" data-tab="gambar" aria-pressed="false">Gambar</button>
-      <button type="button" class="tab" data-tab="video" aria-pressed="false">Video</button>
-      <button type="button" class="tab" data-tab="berita" aria-pressed="false">Berita</button>
-    </nav>
+  <section id="status" class="panel" tabindex="-1" aria-labelledby="statusTitle" hidden>
+    <p class="kicker">Kategori: <span id="categoryLabel">Semua</span></p>
+    <h2 id="statusTitle">Belum ada indeks pencarian</h2>
+    <p class="echo">Kata kunci Anda: <strong id="queryEcho"></strong></p>
+    <p>SILIW masih berupa prototipe dan <em>belum memiliki crawler maupun indeks</em>, jadi belum ada hasil yang bisa ditampilkan. Kami sengaja tidak menampilkan hasil palsu dan tidak mengambil hasil dari mesin pencari lain.</p>
+    <p id="categoryNote" class="note" hidden></p>
+    <ol class="roadmap">
+      <li><span><strong>Tahap 2</strong> — pencarian prototipe pada indeks kecil buatan sendiri</span><span class="tag tag-next">Berikutnya</span></li>
+      <li><span><strong>Tahap 3</strong> — crawler dan indeks independen</span><span class="tag">Direncanakan</span></li>
+      <li><span><strong>Tahap 4</strong> — gambar, video, dan berita</span><span class="tag">Direncanakan</span></li>
+    </ol>
+  </section>
 
-    <section id="status" class="panel" tabindex="-1" aria-labelledby="statusTitle" hidden>
-      <p class="panel-kicker">Kategori: <span id="categoryLabel">Semua</span></p>
-      <h2 id="statusTitle">Belum ada indeks pencarian</h2>
-      <p class="echo">Kata kunci Anda: <strong id="queryEcho"></strong></p>
-      <p>SILIW masih berupa prototipe dan <em>belum memiliki crawler maupun indeks</em>, jadi belum ada hasil yang bisa ditampilkan. Kami sengaja tidak menampilkan hasil palsu dan tidak mengambil hasil dari mesin pencari lain.</p>
-      <p id="categoryNote" class="note" hidden></p>
-      <ol class="roadmap">
-        <li><span><strong>Tahap 2</strong> — pencarian prototipe pada indeks kecil buatan sendiri</span><span class="tag tag-next">Berikutnya</span></li>
-        <li><span><strong>Tahap 3</strong> — crawler dan indeks independen</span><span class="tag">Direncanakan</span></li>
-        <li><span><strong>Tahap 4</strong> — gambar, video, dan berita</span><span class="tag">Direncanakan</span></li>
-      </ol>
-    </section>
+  <ul class="chips" aria-label="Prinsip SILIW">
+    <li>Tanpa akun pengguna</li>
+    <li>Tanpa API Google/Bing</li>
+    <li>Kode sederhana</li>
+  </ul>
+  <noscript><p class="notice"><span>SILIW memerlukan JavaScript agar kolom pencarian dapat berfungsi.</span></p></noscript>
+</main>
 
-    <aside id="adWrap" class="ad-wrap" aria-label="Iklan" hidden>
-      <p class="ad-label">Iklan</p>
-      <div id="adBox"></div>
-    </aside>
-
-    <ul class="chips" aria-label="Prinsip SILIW">
-      <li>Tanpa akun pengguna</li>
-      <li>Tanpa API Google/Bing</li>
-      <li>Kode sederhana</li>
+<main id="view-tentang" class="doc" hidden>
+  <article class="prose">
+    <h1>Tentang SILIW</h1>
+    <p class="lead">SILIW adalah proyek mesin pencari independen dengan slogan <strong>Search Without Limits</strong>.</p>
+    <h2>Tujuan</h2>
+    <p>Dalam jangka panjang, SILIW ingin menjadi mesin pencari alternatif untuk website, artikel, berita, gambar, video, dan informasi umum, dengan identitas, desain, dan sistem pencarian sendiri.</p>
+    <h2>Status saat ini</h2>
+    <p>SILIW berada pada <strong>Tahap 1 (prototipe)</strong>. Yang sudah ada hanya antarmuka situs. SILIW <strong>belum memiliki crawler dan belum memiliki indeks</strong>, jadi belum menampilkan hasil pencarian. SILIW tidak menampilkan hasil palsu dan tidak memakai API pencarian Google atau Bing.</p>
+    <h2>Prinsip</h2>
+    <ul>
+      <li>Jujur tentang apa yang sudah dan belum bisa dilakukan.</li>
+      <li>Menghormati privasi: tanpa akun dan tanpa menyimpan riwayat pencarian.</li>
+      <li>Hemat biaya dan sederhana: HTML, CSS, dan JavaScript murni.</li>
+      <li>Dibangun bertahap: antarmuka, prototipe pencarian, crawler dan indeks, lalu gambar, video, dan berita.</li>
     </ul>
+    <h2>Iklan</h2>
+    <p>Saat ini belum ada iklan di SILIW. Jika kelak iklan ditambahkan, hal itu baru dilakukan setelah SILIW memiliki hasil pencarian nyata.</p>
+  </article>
+</main>
 
-    <noscript><p class="notice"><span>SILIW memerlukan JavaScript agar kolom pencarian dapat berfungsi.</span></p></noscript>
-  </main>
+<main id="view-privasi" class="doc" hidden>
+  <article class="prose">
+    <h1>Privasi</h1>
+    <p class="lead">Ringkasannya: SILIW tidak membuat akun, tidak memasang pelacak, dan tidak menyimpan riwayat pencarian Anda.</p>
+    <p class="updated">Terakhir diperbarui: Desember 2026 (Tahap 1)</p>
+    <h2>Data yang disimpan SILIW</h2>
+    <ul>
+      <li><strong>Satu pengaturan di browser Anda:</strong> pilihan tema terang atau gelap, disimpan di <code>localStorage</code> dengan kunci <code>siliw-tema</code>. Data ini tidak dikirim ke mana pun dan bisa dihapus lewat pengaturan browser.</li>
+      <li><strong>Tidak ada</strong> akun, kata sandi, analitik, iklan, atau pelacak pihak ketiga pada versi ini.</li>
+      <li><strong>Kata kunci pencarian</strong> hanya diproses di browser Anda pada tahap ini dan tidak disimpan oleh SILIW.</li>
+    </ul>
+    <h2>Hal yang perlu Anda ketahui</h2>
+    <ul>
+      <li>Kata kunci yang Anda cari muncul di alamat halaman (<code>?q=...</code>). Penyedia hosting situs ini (GitHub Pages atau Cloudflare Pages) dapat mencatat data teknis standar, seperti alamat IP dan URL yang diminta, sesuai kebijakan mereka sendiri. Hal ini di luar kendali SILIW.</li>
+      <li>SILIW mengatur <code>referrer</code> sehingga saat Anda mengklik tautan ke situs lain, yang terkirim hanya alamat dasar SILIW, bukan kata kunci Anda.</li>
+    </ul>
+    <h2>Perubahan</h2>
+    <p>Jika fitur baru seperti backend, crawler, atau iklan ditambahkan, halaman ini akan diperbarui sebelum fitur tersebut dipakai.</p>
+  </article>
+</main>
 
-  <!-- ================= TENTANG ================= -->
-  <main id="view-tentang" class="doc" hidden>
-    <article class="prose">
-      <h1>Tentang SILIW</h1>
-      <p class="lead">SILIW adalah proyek mesin pencari independen dengan slogan <strong>Search Without Limits</strong>.</p>
+<main id="view-kontak" class="doc" hidden>
+  <article class="prose">
+    <h1>Kontak</h1>
+    <p class="lead">Punya saran, laporan masalah, atau pertanyaan tentang SILIW? Hubungi kami lewat kanal berikut.</p>
+    <ul id="contactChannels" class="channels" hidden></ul>
+    <div id="contactEmpty" class="notice" hidden><p>Kanal kontak belum tersedia pada versi prototipe ini. Silakan kembali lagi nanti.</p></div>
+    <noscript><p class="notice">Halaman ini memerlukan JavaScript untuk menampilkan kanal kontak.</p></noscript>
+    <p class="updated">SILIW tidak memiliki formulir kontak karena belum memiliki backend untuk menerimanya dengan aman.</p>
+  </article>
+</main>
 
-      <h2>Tujuan</h2>
-      <p>Dalam jangka panjang, SILIW ingin menjadi mesin pencari alternatif untuk website, artikel, berita, gambar, video, dan informasi umum, dengan identitas, desain, dan sistem pencarian sendiri.</p>
-
-      <h2>Status saat ini</h2>
-      <p>SILIW berada pada <strong>Tahap 1 (prototipe)</strong>. Yang sudah ada hanya antarmuka situs. SILIW <strong>belum memiliki crawler dan belum memiliki indeks</strong>, jadi belum menampilkan hasil pencarian. SILIW tidak menampilkan hasil palsu dan tidak memakai API pencarian Google atau Bing.</p>
-
-      <h2>Prinsip</h2>
-      <ul>
-        <li>Jujur tentang apa yang sudah dan belum bisa dilakukan.</li>
-        <li>Menghormati privasi: tanpa akun dan tanpa menyimpan riwayat pencarian.</li>
-        <li>Hemat biaya dan sederhana: HTML, CSS, dan JavaScript murni.</li>
-        <li>Dibangun bertahap: antarmuka, prototipe pencarian, crawler dan indeks, lalu gambar/video/berita.</li>
-      </ul>
-
-      <h2>Iklan</h2>
-      <p>SILIW berencana memakai iklan untuk membiayai pengembangan, lebih dulu lewat Google AdSense dan kelak lewat sistem SILIW Ads buatan sendiri. Iklan baru akan ditampilkan setelah SILIW memiliki hasil pencarian nyata. Saat ini belum ada iklan.</p>
-    </article>
-  </main>
-
-  <!-- ================= PRIVASI ================= -->
-  <main id="view-privasi" class="doc" hidden>
-    <article class="prose">
-      <h1>Privasi</h1>
-      <p class="lead">Ringkasannya: SILIW tidak membuat akun dan tidak menyimpan riwayat pencarian Anda. Saat ini belum ada iklan atau pelacak di situs ini.</p>
-      <p class="updated">Terakhir diperbarui: Desember 2026 (Tahap 1)</p>
-
-      <h2>Data yang disimpan SILIW</h2>
-      <ul>
-        <li><strong>Satu pengaturan di browser Anda:</strong> pilihan tema terang atau gelap, disimpan di <code>localStorage</code> dengan kunci <code>siliw-tema</code>. Data ini tidak dikirim ke mana pun dan bisa dihapus lewat pengaturan browser.</li>
-        <li><strong>Tidak ada</strong> akun, kata sandi, analitik, atau pelacak pihak ketiga pada versi ini.</li>
-        <li><strong>Kata kunci pencarian</strong> hanya diproses di browser Anda pada tahap ini dan tidak disimpan oleh SILIW.</li>
-      </ul>
-
-      <h2>Hal yang perlu Anda ketahui</h2>
-      <ul>
-        <li>Kata kunci yang Anda cari muncul di alamat halaman (<code>?q=...</code>). Penyedia hosting situs ini (GitHub Pages atau Cloudflare Pages) dapat mencatat data teknis standar, seperti alamat IP dan URL yang diminta, sesuai kebijakan mereka sendiri. Hal ini di luar kendali SILIW.</li>
-        <li>SILIW mengatur <code>referrer</code> sehingga saat Anda mengklik tautan ke situs lain, yang terkirim hanya alamat dasar SILIW, bukan kata kunci Anda.</li>
-      </ul>
-
-      <h2>Iklan Google AdSense (rencana)</h2>
-      <p>Jika iklan Google AdSense diaktifkan nanti, Google dapat memakai cookie atau teknologi serupa untuk menayangkan dan mengukur iklan, dan dapat menerima alamat halaman yang Anda buka, termasuk kata kunci di dalamnya. Untuk pengunjung di Eropa, Inggris, dan Swiss, SILIW akan meminta persetujuan terlebih dahulu sebagaimana disyaratkan. Halaman ini akan diperbarui <strong>sebelum</strong> iklan diaktifkan.</p>
-
-      <h2>Perubahan</h2>
-      <p>Saat fitur baru seperti backend, crawler, atau iklan ditambahkan, halaman ini akan diperbarui sebelum fitur tersebut dipakai.</p>
-    </article>
-  </main>
-
-  <!-- ================= KONTAK ================= -->
-  <main id="view-kontak" class="doc" hidden>
-    <article class="prose">
-      <h1>Kontak</h1>
-      <p class="lead">Punya saran, laporan masalah, atau pertanyaan tentang SILIW? Hubungi kami lewat kanal berikut.</p>
-
-      <ul id="contactChannels" class="channels" hidden></ul>
-
-      <div id="contactEmpty" class="notice" hidden>
-        <p>Kanal kontak belum tersedia pada versi prototipe ini. Silakan kembali lagi nanti.</p>
-      </div>
-
-      <noscript>
-        <p class="notice">Halaman ini memerlukan JavaScript untuk menampilkan kanal kontak.</p>
-      </noscript>
-
-      <p class="updated">SILIW tidak memiliki formulir kontak karena belum memiliki backend untuk menerimanya dengan aman.</p>
-    </article>
-  </main>
-
-  <footer class="footer">
-    <nav aria-label="Tautan footer">
-      <a href="#tentang">Tentang SILIW</a>
-      <a href="#privasi">Privasi</a>
-      <a href="#kontak">Kontak</a>
-    </nav>
-    <p>&copy; <span data-year>2026</span> SILIW · Search Without Limits</p>
-  </footer>
+<footer class="footer">
+  <nav aria-label="Tautan footer">
+    <a href="#tentang">Tentang SILIW</a>
+    <a href="#privasi">Privasi</a>
+    <a href="#kontak">Kontak</a>
+  </nav>
+  <p>&copy; <span data-year>2026</span> SILIW · Search Without Limits</p>
+</footer>
 </body>
 </html>
