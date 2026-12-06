@@ -8,8 +8,8 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0c111c" media="(prefers-color-scheme: dark)">
-<title>SILIW — Search Without Limits</title>
-<meta name="description" content="SILIW adalah mesin pencari independen yang sedang dibangun. Search Without Limits.">
+<title>SILIW</title>
+<meta name="description" content="SILIW adalah mesin pencari independen yang sedang dibangun.">
 <link rel="icon" type="image/png" href="Anak%20Harimau%20Berdasi%20Tersenyum.png">
 <style>
 :root{--font:Arial,"Helvetica Neue",Roboto,"Segoe UI",system-ui,sans-serif;--bg:#f6f5f1;--sf:#fff;--sf2:#eceae3;--ink:#14171f;--mu:#5a6170;--ln:#dedbd2;--ac:#0a7f6d;--aci:#fff;--ac2:#ff6b4a;--wn:#b4321a;--gl:rgba(10,127,109,.22);--o1:rgba(10,127,109,.22);--o2:rgba(255,107,74,.18);--sh:0 10px 30px rgba(20,23,31,.08);color-scheme:light}
@@ -27,6 +27,7 @@ a{color:inherit}
 .orb-b{width:min(80vw,600px);height:min(80vw,600px);bottom:-25%;right:-18%;background:radial-gradient(circle,var(--o2),transparent 68%);animation:db 26s ease-in-out infinite alternate}
 @keyframes da{to{transform:translate3d(8vw,6vh,0) scale(1.08)}}
 @keyframes db{to{transform:translate3d(-7vw,-5vh,0) scale(1.1)}}
+@keyframes pulse{50%{box-shadow:0 0 0 7px var(--gl)}}
 .i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;max-width:1100px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) 12px calc(16px + env(safe-area-inset-left))}
 .brand-mini{display:none;text-decoration:none;font-weight:700;letter-spacing:.06em;font-size:1.2rem}
@@ -41,21 +42,25 @@ a{color:inherit}
 .is-searching .hero{justify-content:flex-start;padding-top:4px}
 .hero>*{animation:rise .5s ease both}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.logo{margin:0;font-size:clamp(3rem,15vw,5rem);font-weight:700;letter-spacing:.06em;line-height:1}
+.logo{margin:0 0 1.6rem;font-size:clamp(3rem,15vw,5rem);font-weight:700;letter-spacing:.06em;line-height:1}
 .is-searching .logo{font-size:clamp(1.9rem,8vw,2.4rem);margin-bottom:1rem}
-.tagline{margin:.7rem 0 1.9rem;color:var(--mu);letter-spacing:.32em;text-transform:uppercase;font-size:.8rem;font-weight:600}
-.is-searching .tagline{display:none}
-.search{width:100%;display:flex;align-items:center;gap:8px;padding:6px 6px 6px 62px;background-color:var(--sf);background-image:url("Anak Harimau Berdasi Tersenyum.png");background-repeat:no-repeat;background-position:10px center;background-size:46px 46px;border:1.5px solid var(--ln);border-radius:999px;box-shadow:var(--sh)}
+.search{width:100%;display:flex;align-items:center;gap:4px;padding:5px 5px 5px 58px;background-color:var(--sf);background-image:url("Anak Harimau Berdasi Tersenyum.png");background-repeat:no-repeat;background-position:8px center;background-size:44px 44px;border:1.5px solid var(--ln);border-radius:999px;box-shadow:var(--sh)}
 .search:focus-within{border-color:var(--ac);box-shadow:0 0 0 4px var(--gl),var(--sh)}
 .search input[type="search"]{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-size:1.0625rem;padding:14px 4px;-webkit-appearance:none;appearance:none}
 .search input::placeholder{color:var(--mu);opacity:.85}
 .search input::-webkit-search-cancel-button,.search input::-webkit-search-decoration{-webkit-appearance:none;appearance:none}
-.clear{flex:none;width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:var(--mu);display:grid;place-items:center;cursor:pointer}
-.clear:hover{background:var(--sf2);color:var(--ink)}
+.clear,.vbtn{flex:none;border:0;border-radius:50%;background:transparent;color:var(--mu);display:grid;place-items:center;cursor:pointer}
+.clear{width:36px;height:36px}
+.vbtn{width:40px;height:40px}
+.clear:hover,.vbtn:hover{background:var(--sf2);color:var(--ink)}
 .clear .i{width:18px;height:18px}
-.btn-search{flex:none;border:0;border-radius:999px;background:var(--ac);color:var(--aci);font:inherit;font-weight:700;padding:0 24px;min-height:48px;cursor:pointer}
+.vbtn.on{background:var(--ac);color:var(--aci);animation:pulse 1.3s ease-in-out infinite}
+.btn-search{flex:none;border:0;border-radius:999px;background:var(--ac);color:var(--aci);font:inherit;font-weight:700;padding:0 18px;min-height:46px;cursor:pointer}
 .btn-search:hover{filter:brightness(1.08)}
 .hint{margin:.8rem 0 0;color:var(--wn);font-weight:600;font-size:.95rem}
+.vstatus{margin:.8rem 0 0;color:var(--mu);font-weight:600;font-size:.95rem}
+@media (max-width:480px){.search.has-text .vbtn{display:none}}
+@media (max-width:420px){.search{padding-left:52px;background-position:7px center;background-size:38px 38px}.vbtn{width:36px;height:36px}.btn-search{padding:0 14px}}
 .tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:20px}
 .tab{min-height:44px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:var(--mu);font:inherit;font-weight:600;cursor:pointer}
 .tab:hover{background:var(--sf2);color:var(--ink)}
@@ -67,6 +72,9 @@ a{color:inherit}
 .kicker{margin:0!important;color:var(--ac);font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
 .echo{overflow-wrap:anywhere}
 .note{color:var(--mu)}
+.lens-img{display:block;max-width:100%;max-height:260px;margin:.6rem 0;border-radius:14px;object-fit:contain;background:var(--sf2)}
+.btn-ghost{min-height:44px;padding:0 18px;margin-top:.4rem;border-radius:999px;border:1px solid var(--ln);background:transparent;color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.btn-ghost:hover{background:var(--sf2)}
 .roadmap{list-style:none;margin:1.2rem 0 0;padding:0;display:grid;gap:10px}
 .roadmap li{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:14px;background:var(--sf2);font-size:.95rem}
 .tag{flex:none;padding:3px 9px;border-radius:999px;border:1px solid var(--ln);color:var(--mu);font-size:.7rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
@@ -101,7 +109,7 @@ a{color:inherit}
 var CONFIG={email:'',github:''};
 var TABS={semua:'Semua',gambar:'Gambar',video:'Video',berita:'Berita'};
 var DOCS={tentang:'Tentang SILIW',privasi:'Privasi',kontak:'Kontak'};
-var root=document.documentElement,KEY='siliw-tema',TITLE='SILIW — Search Without Limits';
+var root=document.documentElement,KEY='siliw-tema',TITLE='SILIW';
 function has(o,k){return Object.prototype.hasOwnProperty.call(o,k)}
 function clean(s){if(typeof s!=='string')return'';s=s.replace(/[\u0000-\u001F\u007F-\u009F\u200B-\u200F\u2028-\u202E\u2066-\u2069\uFEFF]/g,' ').replace(/\s+/g,' ').trim();return Array.from(s).slice(0,200).join('').trim()}
 function urlState(){var q='',t='semua',d='',p,h;try{p=new URLSearchParams(location.search);q=clean(p.get('q')||'');h=(p.get('t')||'').toLowerCase();if(has(TABS,h))t=h;h=decodeURIComponent(location.hash.slice(1)).toLowerCase();if(has(DOCS,h))d=h}catch(e){}return{q:q,t:t,d:d}}
@@ -112,13 +120,17 @@ if(urlState().q)root.classList.add('is-searching');
 
 function init(){
 var $=function(i){return document.getElementById(i)};
-var form=$('searchForm'),input=$('q'),tabIn=$('tabInput'),clr=$('clearBtn'),hint=$('hint'),panel=$('status'),echo=$('queryEcho'),cat=$('categoryLabel'),note=$('categoryNote'),home=$('view-home'),btn=$('themeToggle');
-var tabs=[].slice.call(document.querySelectorAll('.tab')),st={q:'',t:'semua',d:''};
+var form=$('searchForm'),input=$('q'),tabIn=$('tabInput'),clr=$('clearBtn'),mic=$('micBtn'),lens=$('lensBtn'),file=$('lensFile'),hint=$('hint'),vs=$('vstatus'),panel=$('status'),lp=$('lensPanel'),limg=$('lensImg'),lmeta=$('lensMeta'),lclose=$('lensClose'),echo=$('queryEcho'),cat=$('categoryLabel'),note=$('categoryNote'),home=$('view-home'),btn=$('themeToggle');
+var tabs=[].slice.call(document.querySelectorAll('.tab')),st={q:'',t:'semua',d:''},imgUrl=null;
 
 function lbl(){btn.setAttribute('aria-label',root.getAttribute('data-theme')==='dark'?'Ganti ke mode terang':'Ganti ke mode gelap')}
 lbl();
 btn.addEventListener('click',function(){var n=root.getAttribute('data-theme')==='dark'?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem(KEY,n)}catch(e){}lbl()});
 [].forEach.call(document.querySelectorAll('[data-year]'),function(e){e.textContent=new Date().getFullYear()});
+
+function txt(){clr.hidden=!input.value;form.classList.toggle('has-text',!!input.value)}
+function say(m){vs.textContent=m;vs.hidden=!m}
+function closeLens(){lp.hidden=true;if(imgUrl){URL.revokeObjectURL(imgUrl);imgUrl=null}limg.onload=null;limg.onerror=null;limg.removeAttribute('src')}
 
 /* Teks pengguna hanya dimasukkan lewat textContent (aman dari XSS). */
 function render(){
@@ -129,20 +141,58 @@ Object.keys(DOCS).forEach(function(k){$('view-'+k).hidden=(k!==st.d)});
 tabs.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-tab')===st.t?'true':'false')});
 tabIn.value=st.t;
 root.classList.toggle('is-searching',!!st.q);
-panel.hidden=!st.q;
+panel.hidden=!st.q||!lp.hidden;
 if(st.q){echo.textContent=st.q;cat.textContent=TABS[st.t];note.hidden=(st.t==='semua');note.textContent=st.t==='semua'?'':'Pencarian '+TABS[st.t].toLowerCase()+' dijadwalkan pada Tahap 4, setelah indeks teks tersedia.'}
 document.title=doc?DOCS[st.d]+' — SILIW':(st.q?st.q+' — SILIW':TITLE)}
-function sync(){var s=urlState();st.q=s.q;st.t=s.t;st.d=s.d;input.value=s.q;clr.hidden=!s.q;hint.hidden=true;render()}
+function sync(){var s=urlState();st.q=s.q;st.t=s.t;st.d=s.d;input.value=s.q;txt();hint.hidden=true;say('');closeLens();render()}
 function nav(){sync();window.scrollTo(0,0)}
 function push(){var u=location.pathname;if(st.q)u+='?'+new URLSearchParams(st.t==='semua'?{q:st.q}:{q:st.q,t:st.t}).toString();try{history.pushState(null,'',u)}catch(e){}render()}
+function go(){var q=clean(input.value);input.value=q;txt();say('');if(!q){hint.textContent='Ketik kata kunci terlebih dahulu.';hint.hidden=false;input.focus();return}hint.hidden=true;closeLens();st.q=q;st.d='';push();panel.focus()}
 
-form.addEventListener('submit',function(e){e.preventDefault();var q=clean(input.value);input.value=q;clr.hidden=!q;if(!q){hint.textContent='Ketik kata kunci terlebih dahulu.';hint.hidden=false;input.focus();return}hint.hidden=true;st.q=q;st.d='';push();panel.focus()});
-tabs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-tab'),q=clean(input.value);if(!has(TABS,t)||(t===st.t&&q===st.q))return;st.t=t;if(q){input.value=q;st.q=q;st.d='';hint.hidden=true;push()}else render()})});
-input.addEventListener('input',function(){clr.hidden=!input.value;hint.hidden=true});
-clr.addEventListener('click',function(){input.value='';clr.hidden=true;input.focus()});
-[].forEach.call(document.querySelectorAll('[data-home]'),function(a){a.addEventListener('click',function(e){e.preventDefault();if(st.q||st.d){st.q='';st.t='semua';st.d='';input.value='';clr.hidden=true;hint.hidden=true;try{history.pushState(null,'',location.pathname)}catch(x){}render()}window.scrollTo(0,0)})});
+form.addEventListener('submit',function(e){e.preventDefault();go()});
+tabs.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-tab'),q=clean(input.value);if(!has(TABS,t)||(t===st.t&&q===st.q))return;st.t=t;if(q){input.value=q;st.q=q;st.d='';hint.hidden=true;closeLens();push()}else render()})});
+input.addEventListener('input',function(){txt();hint.hidden=true});
+clr.addEventListener('click',function(){input.value='';txt();input.focus()});
+[].forEach.call(document.querySelectorAll('[data-home]'),function(a){a.addEventListener('click',function(e){e.preventDefault();if(st.q||st.d||!lp.hidden){st.q='';st.t='semua';st.d='';input.value='';txt();hint.hidden=true;say('');closeLens();try{history.pushState(null,'',location.pathname)}catch(x){}render()}window.scrollTo(0,0)})});
 window.addEventListener('popstate',nav);
 window.addEventListener('hashchange',nav);
+
+/* ---------- Pencarian suara (memakai fitur pengenalan suara milik browser) ---------- */
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition,rec=null,on=false;
+function micState(v){on=v;mic.classList.toggle('on',v);mic.setAttribute('aria-pressed',v?'true':'false');mic.setAttribute('aria-label',v?'Hentikan pencarian suara':'Cari dengan suara')}
+if(!SR){mic.hidden=true}else{
+mic.addEventListener('click',function(){
+if(on&&rec){try{rec.stop()}catch(e){}return}
+var heard='',err='';
+try{rec=new SR();rec.lang='id-ID';rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1}catch(e){say('Pengenalan suara tidak dapat dimulai di browser ini.');return}
+rec.onstart=function(){micState(true);hint.hidden=true;closeLens();render();say('Mendengarkan… ucapkan kata kunci Anda. Catatan: browser seperti Chrome memproses suara lewat server Google.')};
+rec.onresult=function(e){var t='';for(var i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;heard=clean(t);input.value=heard;txt()};
+rec.onerror=function(e){err=e.error||'error'};
+rec.onend=function(){micState(false);
+if(heard){say('');go()}
+else if(err==='not-allowed'||err==='service-not-allowed'){say('Izin mikrofon ditolak. Aktifkan izin mikrofon untuk situs ini di pengaturan browser.')}
+else if(err==='audio-capture'){say('Mikrofon tidak ditemukan.')}
+else if(err==='network'){say('Pengenalan suara membutuhkan koneksi internet.')}
+else if(err&&err!=='no-speech'&&err!=='aborted'){say('Pengenalan suara gagal. Coba lagi.')}
+else{say('Tidak ada suara terdengar. Ketuk mikrofon dan coba lagi.')}};
+try{rec.start()}catch(e){micState(false);say('Pengenalan suara tidak dapat dimulai. Coba lagi.')}
+})}
+
+/* ---------- Pencarian gambar (prototipe: gambar hanya ditampilkan di browser, tidak dikirim ke mana pun) ---------- */
+lens.addEventListener('click',function(){file.click()});
+file.addEventListener('change',function(){
+var f=file.files&&file.files[0];file.value='';
+if(!f)return;
+if(!/^image\//.test(f.type)){say('Pilih berkas gambar (JPG, PNG, atau WebP).');return}
+if(f.size>10*1048576){say('Gambar terlalu besar. Maksimal 10 MB.');return}
+say('');hint.hidden=true;closeLens();
+imgUrl=URL.createObjectURL(f);
+limg.onload=function(){lmeta.textContent='Ukuran: '+limg.naturalWidth+' × '+limg.naturalHeight+' piksel · '+Math.max(1,Math.round(f.size/1024))+' KB'};
+limg.onerror=function(){closeLens();render();say('Gambar tidak dapat ditampilkan. Coba format JPG atau PNG.')};
+lmeta.textContent='';
+limg.src=imgUrl;
+lp.hidden=false;panel.hidden=true;lp.focus()});
+lclose.addEventListener('click',function(){closeLens();render();input.focus()});
 
 var list=$('contactChannels'),empty=$('contactEmpty'),n=0;
 function add(label,text,href,ext){var li=document.createElement('li'),b=document.createElement('strong'),a=document.createElement('a');b.textContent=label+': ';a.href=href;a.textContent=text;if(ext){a.target='_blank';a.rel='noopener noreferrer'}li.appendChild(b);li.appendChild(a);list.appendChild(li);n++}
@@ -171,7 +221,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 <main id="view-home" class="hero">
   <h1 class="logo">SILIW</h1>
-  <p class="tagline">Search Without Limits</p>
 
   <form id="searchForm" class="search" role="search" action="./" method="get" autocomplete="off">
     <label class="sr-only" for="q">Kata kunci pencarian</label>
@@ -180,9 +229,17 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <button id="clearBtn" class="clear" type="button" aria-label="Hapus teks" hidden>
       <svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
+    <button id="micBtn" class="vbtn" type="button" aria-label="Cari dengan suara" aria-pressed="false" title="Cari dengan suara">
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M19 11a7 7 0 0 1-14 0M12 18v3"/></svg>
+    </button>
+    <button id="lensBtn" class="vbtn" type="button" aria-label="Cari dengan gambar" title="Cari dengan gambar">
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg>
+    </button>
     <button class="btn-search" type="submit">Cari</button>
   </form>
+  <input id="lensFile" type="file" accept="image/*" hidden>
   <p id="hint" class="hint" role="alert" hidden></p>
+  <p id="vstatus" class="vstatus" role="status" aria-live="polite" hidden></p>
 
   <nav class="tabs" aria-label="Jenis pencarian">
     <button type="button" class="tab" data-tab="semua" aria-pressed="true">Semua</button>
@@ -204,6 +261,16 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     </ol>
   </section>
 
+  <section id="lensPanel" class="panel" tabindex="-1" aria-labelledby="lensTitle" hidden>
+    <p class="kicker">Pencarian gambar (prototipe)</p>
+    <h2 id="lensTitle">Gambar yang Anda pilih</h2>
+    <img id="lensImg" class="lens-img" alt="Pratinjau gambar yang Anda pilih">
+    <p id="lensMeta" class="note"></p>
+    <p>SILIW belum bisa mencari berdasarkan gambar. Fitur ini membutuhkan indeks gambar dan model pengenal gambar, yang direncanakan pada Tahap 4. Kami tidak menampilkan hasil palsu.</p>
+    <p class="note">Gambar ini hanya ditampilkan di browser Anda dan tidak dikirim ke mana pun.</p>
+    <button id="lensClose" class="btn-ghost" type="button">Tutup</button>
+  </section>
+
   <ul class="chips" aria-label="Prinsip SILIW">
     <li>Tanpa akun pengguna</li>
     <li>Tanpa API Google/Bing</li>
@@ -215,11 +282,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <main id="view-tentang" class="doc" hidden>
   <article class="prose">
     <h1>Tentang SILIW</h1>
-    <p class="lead">SILIW adalah proyek mesin pencari independen dengan slogan <strong>Search Without Limits</strong>.</p>
+    <p class="lead">SILIW adalah proyek mesin pencari independen.</p>
     <h2>Tujuan</h2>
     <p>Dalam jangka panjang, SILIW ingin menjadi mesin pencari alternatif untuk website, artikel, berita, gambar, video, dan informasi umum, dengan identitas, desain, dan sistem pencarian sendiri.</p>
     <h2>Status saat ini</h2>
     <p>SILIW berada pada <strong>Tahap 1 (prototipe)</strong>. Yang sudah ada hanya antarmuka situs. SILIW <strong>belum memiliki crawler dan belum memiliki indeks</strong>, jadi belum menampilkan hasil pencarian. SILIW tidak menampilkan hasil palsu dan tidak memakai API pencarian Google atau Bing.</p>
+    <p>Tombol pencarian suara memakai fitur pengenalan suara milik browser Anda. Tombol pencarian gambar masih tahap awal: gambar bisa dipilih dan ditampilkan, tetapi belum bisa dicari karena SILIW belum memiliki indeks gambar.</p>
     <h2>Prinsip</h2>
     <ul>
       <li>Jujur tentang apa yang sudah dan belum bisa dilakukan.</li>
@@ -243,6 +311,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <li><strong>Tidak ada</strong> akun, kata sandi, analitik, iklan, atau pelacak pihak ketiga pada versi ini.</li>
       <li><strong>Kata kunci pencarian</strong> hanya diproses di browser Anda pada tahap ini dan tidak disimpan oleh SILIW.</li>
     </ul>
+    <h2>Pencarian suara</h2>
+    <p>Ikon mikrofon hanya aktif saat Anda mengetuknya, dan memakai fitur pengenalan suara milik browser Anda. Beberapa browser, seperti Chrome, umumnya memproses suara lewat server Google. SILIW sendiri tidak merekam, menyimpan, atau menerima suara Anda. Gunakan fitur ini hanya jika Anda nyaman dengan hal tersebut.</p>
+    <h2>Pencarian gambar</h2>
+    <p>Gambar yang Anda pilih hanya ditampilkan di browser Anda dan tidak diunggah ke SILIW atau pihak lain. Pada tahap ini fitur tersebut belum bisa mencari apa pun.</p>
     <h2>Hal yang perlu Anda ketahui</h2>
     <ul>
       <li>Kata kunci yang Anda cari muncul di alamat halaman (<code>?q=...</code>). Penyedia hosting situs ini (GitHub Pages atau Cloudflare Pages) dapat mencatat data teknis standar, seperti alamat IP dan URL yang diminta, sesuai kebijakan mereka sendiri. Hal ini di luar kendali SILIW.</li>
@@ -270,7 +342,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <a href="#privasi">Privasi</a>
     <a href="#kontak">Kontak</a>
   </nav>
-  <p>&copy; <span data-year>2026</span> SILIW · Search Without Limits</p>
+  <p>&copy; <span data-year>2026</span> SILIW</p>
 </footer>
 </body>
 </html>
