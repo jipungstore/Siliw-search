@@ -1,1 +1,50 @@
+name: Crawl SILIW
 
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 3 * * 1'   # opsional: otomatis tiap Senin 03:00 UTC. Hapus 2 baris ini jika tidak mau.
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: siliw-crawl
+  cancel-in-progress: false
+
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Jalankan SILIWBot
+        run: node crawler.mjs
+
+      - name: Simpan indeks.json
+        id: simpan
+        run: |
+          git config user.name "siliw-bot"
+          git config user.email "siliw-bot@users.noreply.github.com"
+          git add indeks.json
+          if git diff --cached --quiet; then
+            echo "Tidak ada perubahan."
+            echo "berubah=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "Perbarui indeks.json (SILIWBot)"
+            git push
+            echo "berubah=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Minta GitHub Pages membangun ulang
+        if: steps.simpan.outputs.berubah == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
