@@ -131,7 +131,7 @@ a{color:inherit}
 .prose ul,.prose ol{padding-left:1.25rem}
 .prose li{margin:.35em 0}
 .prose a{color:var(--ac)}
-.prose code{padding:2px 6px;border-radius:6px;background:var(--sf2);font-size:.92em}
+.prose code{padding:2px 6px;border-radius:6px;background:var(--sf2);font-size:.92em;overflow-wrap:anywhere}
 .updated{color:var(--mu);font-size:.9rem}
 .notice{padding:14px 16px;border-radius:14px;background:var(--sf);border:1px solid var(--ln);border-left:4px solid var(--ac2)}
 .notice p{margin:0}
@@ -156,9 +156,9 @@ input[type="checkbox"]{flex:none;width:24px;height:24px;accent-color:var(--ac)}
 </style>
 <script>
 (function(){'use strict';
-/* PENGATURAN PEMILIK SITUS (boleh kosong): tampil di halaman Kontak.
-   Contoh email: 'halo@domainanda.com'  Contoh github: 'https://github.com/namaanda/siliw' */
-var CONFIG={email:'',github:''};
+/* KONTAK PEMILIK SITUS: tampil di halaman Kontak. Kosongkan untuk menyembunyikan.
+   github contoh: 'https://github.com/namaanda/siliw' */
+var CONFIG={email:'adrianskuy17@gmail.com',github:''};
 var TABS={semua:'Semua',gambar:'Gambar',video:'Video',berita:'Berita',belanja:'Belanja',peta:'Peta',buku:'Buku'};
 var NOTES={gambar:'Pencarian gambar membutuhkan indeks gambar (direncanakan Tahap 4).',video:'Pencarian video membutuhkan indeks video (direncanakan Tahap 4).',berita:'Pencarian berita membutuhkan crawler berita atau sumber RSS pilihan (direncanakan Tahap 4).',belanja:'Pencarian produk membutuhkan data produk dan pengiklan (direncanakan bersama SILIW Ads, Tahap 5).',peta:'Peta membutuhkan data peta dan layanan lokasi. Belum dijadwalkan.',buku:'Pencarian buku membutuhkan indeks buku. Belum dijadwalkan.'};
 var DOCS={tentang:'Tentang SILIW',privasi:'Privasi',kontak:'Kontak',pengaturan:'Pengaturan',lanjutan:'Penelusuran lanjutan',kelola:'Kelola indeks'};
@@ -169,25 +169,8 @@ var SK='siliw-set',HK='siliw-riw',IK='siliw-idx',TITLE='SILIW',root=document.doc
 var DEF={tema:'auto',huruf:'n',rm:false,suara:true,lensa:true,bahasa:'id-ID',aman:'std',hal:'10',riw:false};
 var OK={tema:['auto','light','dark'],huruf:['s','n','l'],bahasa:['id-ID','en-US','ms-MY'],aman:['off','std','ketat'],hal:['10','20','50']};
 
-/* ====== DATA DEMO: contoh buatan pemilik, BUKAN hasil crawling atau indeks website sungguhan ====== */
-var DEMO=[
-['https://developer.mozilla.org/','MDN Web Docs','Dokumentasi teknologi web (HTML, CSS, JavaScript) dari Mozilla dan komunitas.','html css javascript dokumentasi web pemrograman','teknologi','en'],
-['https://docs.github.com/pages','Dokumentasi GitHub Pages','Panduan resmi menerbitkan situs statis lewat GitHub Pages.','github pages hosting situs statis domain','teknologi','en'],
-['https://developers.cloudflare.com/pages/','Dokumentasi Cloudflare Pages','Panduan hosting situs statis dan fungsi di Cloudflare Pages.','cloudflare pages hosting situs statis workers','teknologi','en'],
-['https://yacy.net/','YaCy','Mesin pencari sumber terbuka yang terdesentralisasi, dengan crawler dan indeks sendiri.','yacy mesin pencari crawler indeks terdesentralisasi','teknologi','en'],
-['https://github.com/','GitHub','Platform hosting kode dan kolaborasi pengembang perangkat lunak.','github kode repositori git pengembang','teknologi','en'],
-['https://www.dicoding.com/','Dicoding Indonesia','Platform belajar pemrograman dan pengembangan karier untuk pengembang di Indonesia.','dicoding belajar pemrograman kursus pengembang android web','pendidikan','id'],
-['https://www.malasngoding.com/','Malas Ngoding','Tutorial pemrograman dan pengembangan web berbahasa Indonesia.','tutorial pemrograman web php javascript belajar','pendidikan','id'],
-['https://www.petanikode.com/','Petani Kode','Tutorial pemrograman dan teknologi berbahasa Indonesia.','tutorial pemrograman linux belajar coding','pendidikan','id'],
-['https://www.khanacademy.org/','Khan Academy','Pelajaran dan latihan gratis untuk matematika, sains, dan mata pelajaran lain.','khan academy belajar matematika sains pelajaran gratis','pendidikan','en'],
-['https://www.ruangguru.com/','Ruangguru','Platform belajar daring untuk pelajar di Indonesia.','ruangguru belajar pelajar sekolah les online','pendidikan','id'],
-['https://id.wikipedia.org/','Wikipedia bahasa Indonesia','Ensiklopedia daring bebas yang disunting bersama dalam bahasa Indonesia.','wikipedia ensiklopedia pengetahuan umum artikel','umum','id'],
-['https://www.bps.go.id/','Badan Pusat Statistik (BPS)','Data dan publikasi statistik resmi Indonesia.','bps statistik data penduduk ekonomi indonesia','umum','id'],
-['https://www.bmkg.go.id/','BMKG','Informasi cuaca, iklim, dan gempa bumi di Indonesia.','bmkg cuaca iklim gempa bumi prakiraan','umum','id'],
-['https://www.kompas.com/','Kompas.com','Portal berita berbahasa Indonesia.','kompas berita indonesia terkini','berita','id'],
-['https://www.tokopedia.com/','Tokopedia','Marketplace belanja daring di Indonesia.','tokopedia belanja online marketplace produk','produk','id']
-];
-var BAWAAN={skema:1,dibuat:'2026-12-06',diperbarui:'2026-12-06',catatan:'DEMO: contoh buatan pemilik, bukan hasil crawling atau indeks website sungguhan.',dokumen:DEMO.map(function(r,i){return{id:'demo-'+(i+1),url:r[0],judul:r[1],deskripsi:r[2],kata_kunci:r[3].split(' '),kategori:r[4],bahasa:r[5],sumber:'demo'}})};
+/* Indeks bawaan KOSONG (tidak ada data contoh). Isi indeks berasal dari indeks.json (crawler SILIWBot dan entri manual). */
+var BAWAAN={skema:1,dibuat:'2026-12-07',diperbarui:'2026-12-07',catatan:'Indeks bawaan kosong.',dokumen:[]};
 
 function has(o,k){return Object.prototype.hasOwnProperty.call(o,k)}
 function valid(k,v){if(!has(DEF,k))return false;if(typeof DEF[k]==='boolean')return typeof v==='boolean';return typeof v==='string'&&OK[k].indexOf(v)>-1}
@@ -283,13 +266,13 @@ var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 var tabs=[].slice.call(document.querySelectorAll('.tab')),ctrls=[].slice.call(document.querySelectorAll('[data-set]')),stabs=[].slice.call(document.querySelectorAll('.stab'));
 var st={q:'',t:'semua',d:'',p:1},imgUrl=null,rec=null,on=false,IDX=null,SRC='bawaan',idxP,ed=null;
 
-/* ---------- Memuat indeks: draf lokal > indeks.json > data bawaan (DEMO) ---------- */
+/* ---------- Memuat indeks: draf lokal > indeks.json > bawaan (kosong) ---------- */
 function loadIndex(){
 var dr=null;try{var raw=localStorage.getItem(IK);if(raw)dr=normIdx(JSON.parse(raw))}catch(e){}
 if(dr){IDX=dr;SRC='draf';return Promise.resolve()}
 return fetch('indeks.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){if(t.length>6e6)throw 0;var x=normIdx(JSON.parse(t));if(!x)throw 0;IDX=x;SRC='publik'}).catch(function(){IDX=normIdx(BAWAAN);SRC='bawaan'})}
 idxP=loadIndex();
-function labelSrc(){return SRC==='draf'?'draf lokal di browser ini':SRC==='publik'?'indeks.json publik':'data bawaan DEMO'}
+function labelSrc(){return SRC==='draf'?'draf lokal di browser ini':SRC==='publik'?'indeks.json publik':'bawaan, kosong'}
 
 function lbl(){btn.setAttribute('aria-label',theme()==='dark'?'Ganti ke mode terang':'Ganti ke mode gelap')}
 function applyAll(){applyLook();lbl();mic.hidden=!SR||!S.suara;lens.hidden=!S.lensa}
@@ -322,9 +305,9 @@ sg.hidden=!a.length}
 function drawResults(){
 idxP.then(function(){
 if(res.hidden||!IDX)return;
-var r=parseQ(st.q),hasT=r.ph.length||r.req.length||r.any.length,out=[],n=IDX.dokumen.length,dm=0;
+var r=parseQ(st.q),hasT=r.ph.length||r.req.length||r.any.length,out=[],n=IDX.dokumen.length,cr=0,mn=0,dm=0;
 IDX.dokumen.forEach(function(d){
-if(d.sumber==='demo')dm++;
+if(d.sumber==='crawler')cr++;else if(d.sumber==='manual')mn++;else if(d.sumber==='demo')dm++;
 if(d.status!=='aktif'||(d.dewasa&&S.aman!=='off'))return;
 if(r.site&&!(d.domain===r.site||d.domain.slice(-r.site.length-1)==='.'+r.site))return;
 if(r.ft){var pn='';try{pn=new URL(d.url).pathname.toLowerCase()}catch(e){}if(pn.slice(-r.ft.length-1)!=='.'+r.ft)return}
@@ -332,7 +315,11 @@ var s=hasT?sc(prep(d),r,d.skor_prior):d.skor_prior;
 if(s>=0)out.push({d:d,s:s})});
 if(!hasT&&!r.site&&!r.ft)out=[];
 out.sort(function(a,b){return b.s-a.s||a.d.judul.localeCompare(b.d.judul)});
-rBan.textContent=n&&dm===n?'DEMO: semua data di indeks ini adalah contoh buatan pemilik, bukan hasil crawling atau indeks website sungguhan.':dm?'Sebagian data (berlabel DEMO) adalah contoh buatan pemilik, bukan hasil crawling. Data lainnya didaftarkan manual oleh pemilik.':'Semua data di indeks ini didaftarkan manual oleh pemilik, bukan hasil crawling.';
+var parts=[];
+if(cr)parts.push(cr+' halaman hasil crawling SILIWBot');
+if(mn)parts.push(mn+' didaftarkan manual oleh pemilik');
+if(dm)parts.push(dm+' data DEMO (contoh, bukan hasil crawling)');
+rBan.textContent=n?'Isi indeks: '+parts.join(', ')+'. Terakhir diperbarui '+IDX.diperbarui+'. Ini indeks kecil, bukan seluruh internet.':'Indeks SILIW masih kosong.';
 var terms=[];
 r.req.forEach(function(t){terms.push(t)});r.any.forEach(function(g){g.forEach(function(t){terms.push(t)})});r.ph.forEach(function(p){p.split(' ').forEach(function(t){terms.push(t)})});
 terms=terms.filter(function(t,i){return t.length>1&&terms.indexOf(t)===i});
@@ -351,7 +338,7 @@ hl(p,o.d.deskripsi||'(tanpa deskripsi)',terms);
 li.appendChild(u);li.appendChild(h);li.appendChild(p);rList.appendChild(li)});
 rStat.textContent=out.length?out.length+' hasil dari '+n+' halaman di indeks SILIW ('+labelSrc()+').':'';
 rNone.hidden=out.length>0;
-rNoneT.textContent='Tidak ada hasil untuk kata kunci Anda di indeks SILIW yang saat ini hanya berisi '+n+' halaman. Ini tidak berarti halaman itu tidak ada di web, karena SILIW belum mengindeks seluruh internet. Coba kata kunci lain, atau tambahkan situs lewat Kelola indeks.';
+rNoneT.textContent=n?'Tidak ada hasil untuk kata kunci Anda di indeks SILIW yang saat ini hanya berisi '+n+' halaman. Ini tidak berarti halaman itu tidak ada di web, karena SILIW belum mengindeks seluruh internet. Coba kata kunci lain, atau tambahkan situs ke seeds.txt atau lewat Kelola indeks.':'Indeks SILIW masih kosong, jadi belum ada yang bisa dicari. Jalankan crawler SILIWBot (lihat petunjuk di halaman Kelola indeks) atau tambahkan halaman lewat Kelola indeks.';
 pager.hidden=pages<2;pPrev.disabled=st.p<=1;pNext.disabled=st.p>=pages;pInfo.textContent='Halaman '+st.p+' dari '+pages})}
 
 function render(){
@@ -430,9 +417,9 @@ if(ed===d.id)resetForm();
 if(saveDraf())msgM('Dihapus: '+d.judul+'.');drawManage()});return b}
 function drawManage(){
 if(!IDX)return;
-var D=IDX.dokumen,dm=0,mn=0,ak=0;
-D.forEach(function(d){if(d.sumber==='demo')dm++;else if(d.sumber==='manual')mn++;if(d.status==='aktif')ak++});
-mSum.textContent='Sumber aktif: '+labelSrc()+' · '+D.length+' halaman ('+ak+' aktif, '+dm+' DEMO, '+mn+' manual)';
+var D=IDX.dokumen,dm=0,mn=0,cr=0,ak=0;
+D.forEach(function(d){if(d.sumber==='demo')dm++;else if(d.sumber==='manual')mn++;else if(d.sumber==='crawler')cr++;if(d.status==='aktif')ak++});
+mSum.textContent='Sumber aktif: '+labelSrc()+' · '+D.length+' halaman ('+ak+' aktif, '+cr+' crawler, '+mn+' manual'+(dm?', '+dm+' DEMO':'')+')';
 mDiscard.hidden=SRC!=='draf';
 var f=fold(clean(mFilter.value)),rows=D.filter(function(d){return!f||fold(d.judul+' '+d.url).indexOf(f)>-1});
 mList.textContent='';
@@ -550,7 +537,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <header class="topbar">
   <a class="brand-mini" href="./" data-home aria-label="SILIW — kembali ke beranda"><img src="Anak%20Harimau%20Berdasi%20Tersenyum.png" alt="" width="40" height="40"></a>
   <div class="topbar-actions">
-    <span class="badge" title="Tahap 2 — indeks contoh (DEMO)">Prototipe</span>
+    <span class="badge" title="Tahap 2 dan awal Tahap 3 — indeks kecil dengan crawler sederhana">Prototipe</span>
     <button id="themeToggle" class="icon-btn" type="button" aria-label="Ganti tema">
       <svg class="i icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       <svg class="i icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -619,10 +606,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <h2 id="statusTitle">Kategori ini belum tersedia</h2>
     <p class="echo">Kata kunci Anda: <strong id="queryEcho"></strong></p>
     <p id="categoryNote" class="note"></p>
-    <p>Saat ini SILIW hanya mencari teks pada tab Semua, di indeks kecil yang didaftarkan pemilik. Kami tidak menampilkan hasil palsu dan tidak mengambil hasil dari mesin pencari lain.</p>
+    <p>Saat ini SILIW hanya mencari teks pada tab Semua, di indeks kecil hasil crawler sederhana dan entri manual pemilik. Kami tidak menampilkan hasil palsu dan tidak mengambil hasil dari mesin pencari lain.</p>
     <ol class="roadmap">
-      <li><span><strong>Tahap 2</strong> — pencarian prototipe pada indeks kecil (data DEMO)</span><span class="tag tag-next">Berjalan</span></li>
-      <li><span><strong>Tahap 3</strong> — crawler dan indeks independen</span><span class="tag">Direncanakan</span></li>
+      <li><span><strong>Tahap 2</strong> — pencarian prototipe pada indeks kecil</span><span class="tag tag-next">Berjalan</span></li>
+      <li><span><strong>Tahap 3</strong> — crawler dan indeks independen (versi awal: hanya halaman dari daftar seeds)</span><span class="tag tag-next">Awal</span></li>
       <li><span><strong>Tahap 4</strong> — gambar, video, dan berita</span><span class="tag">Direncanakan</span></li>
     </ol>
   </section>
@@ -651,10 +638,15 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <p class="lead">SILIW adalah proyek mesin pencari independen.</p>
     <h2>Tujuan</h2>
     <p>Dalam jangka panjang, SILIW ingin menjadi mesin pencari alternatif untuk website, artikel, berita, gambar, video, dan informasi umum, dengan identitas, desain, dan sistem pencarian sendiri.</p>
+    <h2>Siapa di balik SILIW</h2>
+    <p>SILIW dibuat dan dikelola oleh <strong>Andreansyah</strong> dari Pamanukan, Subang, Jawa Barat, Indonesia. Ia lulusan SD dan belajar secara autodidak. Seluruh proyek ini dikerjakan dari HP Android, tanpa laptop, dengan biaya seminimal mungkin.</p>
+    <p>Tujuannya: membangun mesin pencari alternatif yang independen, secara bertahap, hemat biaya, dan aman, serta terbuka soal apa yang sudah dan belum bisa dilakukannya. Kritik dan masukan sangat diterima lewat halaman <a href="#kontak">Kontak</a>.</p>
     <h2>Status saat ini</h2>
-    <p>SILIW berada pada <strong>Tahap 2 (prototipe pencarian)</strong>. SILIW sudah bisa mencari teks pada indeks kecil yang didaftarkan pemiliknya. Isi awal indeks adalah <strong>data DEMO</strong>: contoh situs yang dipilih manual dan diberi label DEMO, <strong>bukan hasil crawling atau indeks website sungguhan</strong>.</p>
-    <p>SILIW <strong>belum memiliki crawler</strong> dan tidak mengindeks seluruh internet, sehingga hasilnya hanya berasal dari halaman yang terdaftar. SILIW tidak memakai API pencarian Google atau Bing.</p>
+    <p>SILIW berada pada <strong>Tahap 2 menuju Tahap 3</strong>. Indeksnya kecil dan diisi dengan dua cara: halaman yang diambil langsung oleh crawler sederhana <strong>SILIWBot</strong> dari daftar situs yang ditentukan pemilik, dan entri yang didaftarkan manual. Setiap hasil diberi label sumbernya (Crawler, Manual, atau DEMO).</p>
+    <p>SILIW <strong>belum menjelajah web secara mandiri</strong> dan tidak mengindeks seluruh internet, jadi hasilnya hanya berasal dari halaman yang terdaftar. SILIW tidak memakai API pencarian Google atau Bing, dan tidak menampilkan hasil palsu.</p>
     <p>Yang sudah tersedia: pencarian teks dengan operator (frasa, minus, OR, site:, filetype:), pengaturan, pencarian suara yang memakai fitur browser Anda, dan pengelolaan indeks oleh pemilik. Tab kategori selain Semua dan pencarian gambar belum menampilkan hasil.</p>
+    <h2>Untuk pemilik situs web: SILIWBot</h2>
+    <p>SILIWBot hanya mengambil alamat yang didaftarkan pemilik SILIW, dengan jeda antar permintaan, dan mematuhi <code>robots.txt</code>, tag <code>noindex</code>, serta header <code>X-Robots-Tag</code>. Yang disimpan hanya judul, deskripsi singkat, dan kata kunci halaman. Untuk melarang SILIWBot, tambahkan ke <code>robots.txt</code> situs Anda: <code>User-agent: SILIWBot</code> lalu <code>Disallow: /</code>. Halaman Anda akan dikeluarkan dari indeks pada proses berikutnya. Anda juga bisa mengirim email ke <a href="mailto:adrianskuy17@gmail.com">adrianskuy17@gmail.com</a> dengan menyebut alamat situsnya.</p>
     <h2>Prinsip</h2>
     <ul>
       <li>Jujur tentang apa yang sudah dan belum bisa dilakukan.</li>
@@ -671,7 +663,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <article class="prose">
     <h1>Privasi</h1>
     <p class="lead">Ringkasannya: SILIW tidak membuat akun, tidak memasang pelacak, dan tidak menyimpan riwayat pencarian Anda di server.</p>
-    <p class="updated">Terakhir diperbarui: Desember 2026 (Tahap 2)</p>
+    <p class="updated">Terakhir diperbarui: 8 Desember 2026</p>
+    <h2>Pengelola dan kontak</h2>
+    <p>SILIW dikelola oleh Andreansyah, Pamanukan, Subang, Jawa Barat, Indonesia. Pertanyaan atau permintaan terkait privasi dapat dikirim ke <a href="mailto:adrianskuy17@gmail.com">adrianskuy17@gmail.com</a>. Jika Anda mengirim email, alamat dan isi pesan Anda tersimpan di kotak masuk pengelola dan hanya dipakai untuk membalas.</p>
     <h2>Data yang disimpan di browser Anda</h2>
     <ul>
       <li><strong>Pengaturan Anda</strong> (tema, ukuran huruf, bahasa suara, dan sejenisnya) disimpan di <code>localStorage</code> dengan kunci <code>siliw-set</code>. Data ini tidak dikirim ke mana pun dan bisa dihapus lewat Pengaturan atau pengaturan browser.</li>
@@ -686,21 +680,28 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <p>Gambar yang Anda pilih hanya ditampilkan di browser Anda dan tidak diunggah ke SILIW atau pihak lain. Pada tahap ini fitur tersebut belum bisa mencari apa pun.</p>
     <h2>Hal yang perlu Anda ketahui</h2>
     <ul>
-      <li>Kata kunci yang Anda cari muncul di alamat halaman (<code>?q=...</code>). Penyedia hosting situs ini (GitHub Pages atau Cloudflare Pages) dapat mencatat data teknis standar, seperti alamat IP dan URL yang diminta, sesuai kebijakan mereka sendiri. Hal ini di luar kendali SILIW.</li>
+      <li>Kata kunci yang Anda cari muncul di alamat halaman (<code>?q=...</code>). Penyedia hosting dan layanan domain atau DNS yang dipakai situs ini dapat mencatat data teknis standar, seperti alamat IP dan URL yang diminta, sesuai kebijakan mereka sendiri. Hal ini di luar kendali pengelola SILIW.</li>
       <li>Saat Anda mengklik hasil pencarian, tautan dibuka tanpa mengirim alamat halaman SILIW (termasuk kata kunci Anda) sebagai referrer. Situs tujuan memiliki kebijakan privasinya sendiri.</li>
+      <li>Crawler SILIWBot hanya mengambil halaman publik dari daftar yang ditentukan pengelola SILIW, bukan data pengunjung. Pemilik situs yang ingin berhenti diindeks dapat memakai robots.txt atau mengirim email ke pengelola.</li>
     </ul>
     <h2>Perubahan</h2>
-    <p>Jika fitur baru seperti backend, crawler, atau iklan ditambahkan, halaman ini akan diperbarui sebelum fitur tersebut dipakai.</p>
+    <p>Jika fitur baru seperti backend atau iklan ditambahkan, halaman ini akan diperbarui sebelum fitur tersebut dipakai.</p>
   </article>
 </main>
 
 <main id="view-kontak" class="doc" hidden>
   <article class="prose">
     <h1>Kontak</h1>
-    <p class="lead">Punya saran, laporan masalah, atau pertanyaan tentang SILIW? Hubungi kami lewat kanal berikut.</p>
+    <p class="lead">Punya saran, laporan masalah, atau pertanyaan tentang SILIW? Hubungi pengelola lewat email.</p>
     <ul id="contactChannels" class="channels" hidden></ul>
-    <div id="contactEmpty" class="notice" hidden><p>Kanal kontak belum tersedia pada versi prototipe ini. Silakan kembali lagi nanti.</p></div>
-    <noscript><p class="notice">Halaman ini memerlukan JavaScript untuk menampilkan kanal kontak.</p></noscript>
+    <div id="contactEmpty" class="notice" hidden><p>Kanal kontak belum tersedia saat ini.</p></div>
+    <noscript><p class="notice">Alamat email: <a href="mailto:adrianskuy17@gmail.com">adrianskuy17@gmail.com</a></p></noscript>
+    <h2>Pengelola</h2>
+    <p>Andreansyah, Pamanukan, Subang, Jawa Barat, Indonesia.</p>
+    <h2>Pemilik situs yang ingin SILIWBot berhenti</h2>
+    <p>Gunakan <code>robots.txt</code> (petunjuknya ada di halaman <a href="#tentang">Tentang</a>) atau kirim email dengan menyebut alamat situs Anda. Halaman Anda akan dikeluarkan dari indeks.</p>
+    <h2>Data email Anda</h2>
+    <p>Jika Anda mengirim email, alamat dan isi pesan Anda tersimpan di kotak masuk pengelola dan hanya dipakai untuk membalas.</p>
     <p class="updated">SILIW tidak memiliki formulir kontak karena belum memiliki backend untuk menerimanya dengan aman.</p>
   </article>
 </main>
@@ -767,8 +768,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <main id="view-kelola" class="doc" hidden>
   <article class="prose">
     <h1>Kelola indeks</h1>
-    <p class="lead">Tambah, ubah, atau hapus halaman yang bisa dicari di SILIW. Perubahan tersimpan sebagai <strong>draf di browser ini</strong>. Agar dilihat semua pengunjung, ekspor lalu unggah <code>indeks.json</code> ke GitHub.</p>
+    <p class="lead">Dua cara mengisi indeks: <strong>crawler SILIWBot</strong> (mengambil halaman dari daftar <code>seeds.txt</code> di GitHub) dan <strong>entri manual</strong> di halaman ini. Perubahan di halaman ini tersimpan sebagai <strong>draf di browser ini</strong>; agar dilihat semua pengunjung, ekspor lalu unggah <code>indeks.json</code> ke GitHub.</p>
     <p class="notice"><span>Halaman ini tidak memakai kata sandi karena SILIW belum punya server. Siapa pun yang membukanya hanya mengubah salinan di browsernya sendiri, bukan indeks publik.</span></p>
+    <p class="updated">Untuk menambah situs agar diambil otomatis oleh crawler, tambahkan alamatnya ke <code>seeds.txt</code> di GitHub, lalu jalankan workflow Crawl SILIW di tab Actions. Entri hasil crawler akan diperbarui oleh proses itu, sedangkan entri manual dipertahankan.</p>
     <p id="mSum" class="updated"></p>
     <p id="mMsg" class="vstatus" role="status" aria-live="polite" hidden></p>
 
@@ -801,7 +803,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <li>Tekan <strong>Unduh indeks.json</strong>.</li>
       <li>Di GitHub, buka repositori Anda, pilih <strong>Add file → Upload files</strong>, lalu pilih <code>indeks.json</code> dari unduhan HP.</li>
       <li>Tekan <strong>Commit changes</strong> dan tunggu 1 sampai 3 menit. Semua pengunjung kini melihat indeks yang sama.</li>
-      <li>Jika Anda memperbarui lagi, unggah ulang file dengan nama yang sama untuk menggantikan yang lama.</li>
     </ol>
     <p class="updated">Selama draf lokal ada, browser ini memakai draf, bukan indeks.json. Tekan Buang draf lokal untuk kembali melihat indeks publik.</p>
   </article>
