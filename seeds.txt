@@ -1,0 +1,19 @@
+# Daftar halaman yang akan diambil oleh SILIWBot.
+# Format: alamat lengkap, boleh diikuti " | kategori".
+# Kategori: umum, teknologi, pendidikan, berita, produk, lainnya.
+# Baris berawalan # diabaikan. Tambah atau hapus baris sesuka Anda, lalu jalankan workflow "Crawl SILIW".
+https://developer.mozilla.org/ | teknologi
+https://docs.github.com/pages | teknologi
+https://developers.cloudflare.com/pages/ | teknologi
+https://yacy.net/ | teknologi
+https://github.com/ | teknologi
+https://www.dicoding.com/ | pendidikan
+https://www.malasngoding.com/ | pendidikan
+https://www.petanikode.com/ | pendidikan
+https://www.khanacademy.org/ | pendidikan
+https://www.ruangguru.com/ | pendidikan
+https://id.wikipedia.org/ | umum
+https://www.bps.go.id/ | umum
+https://www.bmkg.go.id/ | umum
+https://www.kompas.com/ | berita
+https://www.tokopedia.com/ | produk
